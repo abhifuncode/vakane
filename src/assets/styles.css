@@ -675,3 +675,11 @@ img { height: auto; }
 }
 .hero-home h1 { font-size: clamp(44px, 5.3vw, 78px); }
 .split-words .w, .split-on-view .w { max-width: none; }
+
+/* Five practice cards: 3 on the first row, 2 wider ones on the second */
+@media (min-width: 961px) {
+  .scard-grid.g5 { grid-template-columns: repeat(6, 1fr); }
+  .scard-grid.g5 > :nth-child(-n+3) { grid-column: span 2; }
+  .scard-grid.g5 > :nth-child(n+4) { grid-column: span 3; }
+  .scard-grid.g5 > :nth-child(n+4) .scard-img { aspect-ratio: 16 / 7; }
+}

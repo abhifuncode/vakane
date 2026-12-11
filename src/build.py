@@ -5,7 +5,7 @@ import os
 import shutil
 from html import escape as e
 
-from data import BRAND, CATEGORIES, SERVICES, COUNTRIES, ARTICLES, TEAM, FAQ_HOME
+from data import BRAND, CATEGORIES, SERVICES, PROGRAMMES, ARTICLES, TEAM, FAQ_HOME
 from templates import KINDS
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -49,19 +49,19 @@ def header(active=""):
     about_links = [
         ("about", "Our story", "Who we are and how we work"),
         ("team", "Leadership", "The people behind every project"),
-        ("clients", "Clients & industries", "Sectors we serve"),
-        ("partners", "Certification partners", "Labs, bodies and networks"),
+        ("clients", "Industries", "Sectors we inspect for"),
+        ("partners", "Partners & laboratories", "Labs and inspector network"),
         ("recognition", "Recognition", "Accreditations and memberships"),
         ("offices", "Offices", "Where to find us"),
     ]
     about = "".join('<a href="%s">%s<small>%s</small></a>' % (href(s), l, d) for s, l, d in about_links)
-    left = "".join('<a href="%s"><span class="num">%s</span><b>%s</b></a>' % (href(c["slug"]), c["num"], e(c["name"])) for c in CATEGORIES[:5])
-    right = "".join('<a href="%s"><span class="num">%s</span><b>%s</b></a>' % (href(c["slug"]), c["num"], e(c["name"])) for c in CATEGORIES[5:])
-    right += '<a href="%s"><span class="num">→</span><b>Country guides</b></a>' % href("countries")
+    left = "".join('<a href="%s"><span class="num">%s</span><b>%s</b></a>' % (href(c["slug"]), c["num"], e(c["name"])) for c in CATEGORIES[:3])
+    right = "".join('<a href="%s"><span class="num">%s</span><b>%s</b></a>' % (href(c["slug"]), c["num"], e(c["name"])) for c in CATEGORIES[3:])
+    right += '<a href="%s"><span class="num">→</span><b>All %d services</b></a>' % (href("services"), len(SERVICES))
     mega = ('<div class="dropdown mega"><div>%s</div><div>%s</div>'
-            '<div class="mega-feature"><span class="eyebrow">Not sure?</span><h4>Find the right certificate in one call.</h4>'
-            '<p>Tell us your product and target market. We will map every approval you need.</p>'
-            '<a class="link-arrow" href="contact.html">Ask an expert %s</a></div></div>') % (left, right, ARROW)
+            '<div class="mega-feature"><span class="eyebrow">Need an inspector?</span><h4>Book an inspection in one call.</h4>'
+            '<p>Tell us what, where and when. We will confirm the scope, date and fee the same day.</p>'
+            '<a class="link-arrow" href="contact.html">Book now %s</a></div></div>') % (left, right, ARROW)
 
     def drop(slug_set, label, inner):
         cls = " active" if active in slug_set else ""
@@ -69,29 +69,30 @@ def header(active=""):
                 % (cls, label, CHEV, inner))
 
     about_set = {s for s, _, _ in about_links}
-    svc_set = {"services", "countries"} | set(CAT)
-    nav = (nl("index", "Home") + drop(about_set, "About", '<div class="dropdown">%s</div>' % about)
-           + drop(svc_set, "Services", mega) + nl("countries", "Countries") + nl("insights", "Insights") + nl("contact", "Contact")
-           + '<a class="btn btn-primary mobile-cta" href="contact.html">Get a free quote %s</a>' % ARROW)
+    svc_set = {"services"} | set(CAT)
+    nav = (nl("index", "Home") + drop(about_set - {"clients"}, "About", '<div class="dropdown">%s</div>' % about)
+           + drop(svc_set, "Services", mega) + nl("clients", "Industries") + nl("insights", "Insights") + nl("contact", "Contact")
+           + '<a class="btn btn-primary mobile-cta" href="contact.html">Book an inspection %s</a>' % ARROW)
     return """
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="container">
-  <div class="tb-left">Product, ISO &amp; export certification — India and 50+ markets</div>
+  <div class="tb-left">Third-party inspection, verification &amp; assessment — factories, ports and sites</div>
   <div class="tb-right"><a href="tel:{tel}">{phone}</a><a href="mailto:{email}">{email}</a></div>
 </div></div>
 <header class="header"><div class="container">
   <a class="logo" href="index.html" aria-label="{name} home">{logo}</a>
   <nav class="nav" aria-label="Main">{nav}</nav>
-  <a class="btn btn-primary btn-sm header-cta" href="contact.html">Get a free quote {arrow}</a>
+  <a class="btn btn-primary btn-sm header-cta" href="contact.html">Book an inspection {arrow}</a>
   <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></header>""".format(tel=BRAND["phone"].replace(" ", ""), phone=BRAND["phone"], email=BRAND["email"],
                           name=BRAND["name"], logo=LOGO, nav=nav, arrow=ARROW)
 
 
 def footer():
-    cats = "".join('<li><a href="%s">%s</a></li>' % (href(c["slug"]), e(c["name"])) for c in CATEGORIES[:5])
-    cats2 = "".join('<li><a href="%s">%s</a></li>' % (href(c["slug"]), e(c["name"])) for c in CATEGORIES[5:])
-    pop = ["bis-certification", "bis-crs", "ce-marking", "iso-9001", "ul-certification", "fda-food-registration", "wpc-eta", "epr-registration"]
+    cats = "".join('<li><a href="%s">%s</a></li>' % (href(c["slug"]), e(c["name"])) for c in CATEGORIES[:3])
+    cats2 = "".join('<li><a href="%s">%s</a></li>' % (href(c["slug"]), e(c["name"])) for c in CATEGORIES[3:])
+    pop = ["pre-shipment-inspection", "psi-india-metal-scrap", "coal-coke-inspection", "chartered-engineer-certificate",
+           "infrastructure-inspection", "fssai-third-party-audit", "egypt-coc", "grain-feed-superintendence"]
     popl = "".join('<li><a href="%s">%s</a></li>' % (href(s), e(SVC[s]["name"])) for s in pop)
     socials = "".join('<a href="%s" aria-label="%s">%s</a>' % (u, k, k) for k, u in BRAND["socials"].items())
     return """
@@ -99,11 +100,11 @@ def footer():
   <div class="footer-top">
     <div class="footer-about">
       <a class="logo logo-footer" href="index.html">{logo}</a>
-      <p>An independent certification and compliance partner helping businesses reach regulated markets faster — with one team from first question to final certificate.</p>
+      <p>An independent inspection, verification and assessment company. Inspectors, engineers and auditors who report what they find — on goods, cargo, structures, machinery and food businesses.</p>
       <div class="socials">{socials}</div>
     </div>
     <div><h4>Services</h4><ul>{cats}</ul></div>
-    <div><h4>&nbsp;</h4><ul>{cats2}<li><a href="countries.html">Country guides</a></li></ul></div>
+    <div><h4>&nbsp;</h4><ul>{cats2}<li><a href="services.html">All services</a></li></ul></div>
     <div><h4>Popular</h4><ul>{popl}</ul></div>
     <div><h4>Contact</h4><ul>
       <li><a href="tel:{tel}">{phone}</a></li>
@@ -143,7 +144,7 @@ def page(slug, title, desc, content, active=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css?v={cssv}">
 </head>
 <body>
 {header}
@@ -151,15 +152,22 @@ def page(slug, title, desc, content, active=""):
 {content}
 </main>
 {footer}
-<script src="assets/main.js" defer></script>
+<script src="assets/main.js?v={jsv}" defer></script>
 </body>
-</html>""".format(title=e(full_title), desc=e(desc), header=header(active or slug), content=content, footer=footer())
+</html>""".format(title=e(full_title), desc=e(desc), header=header(active or slug), content=content, footer=footer(),
+                cssv=asset_version("styles.css"), jsv=asset_version("main.js"))
     with open(os.path.join(OUT, href(slug)), "w", encoding="utf-8") as f:
         f.write(html)
     PAGES.append((slug, title))
 
 
 PAGES = []
+
+
+def asset_version(name):
+    import hashlib
+    with open(os.path.join(ROOT, "assets", name), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
 
 
 # ---------------------------------------------------------------- components
@@ -212,11 +220,11 @@ def faq_block(items):
         for q, a in items)
 
 
-def cta_band(title="Ready when you are.", text="Tell us what you make and where you want to sell it. You'll have a clear plan, timeline and fixed quote within one business day."):
+def cta_band(title="Need eyes on site?", text="Tell us what needs inspecting, where and when. You'll have a confirmed scope, inspector and fixed fee the same business day."):
     return """<div class="cta-band"><div class="container"><div class="cta-inner reveal">
   <div class="cta-bg" data-parallax="0.12">{img}</div>
   <div><h2>{t}</h2><p>{x}</p></div>
-  <div class="cta-actions"><a class="btn btn-accent2" href="contact.html">Get a free quote {a}</a><a class="btn btn-ghost" href="tel:{tel}">Call {phone}</a></div>
+  <div class="cta-actions"><a class="btn btn-accent2" href="contact.html">Book an inspection {a}</a><a class="btn btn-ghost" href="tel:{tel}">Call {phone}</a></div>
 </div></div></div>""".format(t=title, x=e(text), a=ARROW, tel=BRAND["phone"].replace(" ", ""), phone=BRAND["phone"],
                              img=img("cta-welding", "", "", "100vw"))
 
@@ -236,7 +244,7 @@ def enquiry_form(compact=False, preset=""):
     {svc}
   </div>
   {svc2}
-  <div class="field"><label for="f-msg">What do you need certified?</label><textarea id="f-msg" name="message"{rows} placeholder="Product, target market, timeline…"></textarea></div>
+  <div class="field"><label for="f-msg">What needs inspecting?</label><textarea id="f-msg" name="message"{rows} placeholder="Goods or asset, location, date, quantity…"></textarea></div>
   <button class="btn btn-primary" type="submit">Send enquiry {a}</button>
   <p class="form-note">We reply within one business day. Your details are never shared.</p>
   <div class="form-success" role="status">Thank you — your enquiry is on its way. A specialist will contact you within one business day.</div>
@@ -262,53 +270,29 @@ def steps_block(steps):
 
 
 HOW = [
-    ("01", "Tell us what you make", "Share your product, site or service and the markets you want to reach."),
-    ("02", "Get a clear plan", "A written roadmap with every approval, the timeline and a fixed quote — within one business day."),
-    ("03", "We do the heavy lifting", "Documents, testing, applications, audits and regulator queries — managed by one dedicated specialist."),
-    ("04", "Certified, and kept that way", "We track renewals, surveillance audits and rule changes so your certificates never lapse."),
+    ("01", "Book", "Tell us what needs inspecting, where it is and when. We confirm scope, inspector and fee the same day."),
+    ("02", "Inspect", "A qualified inspector, engineer or auditor attends on site and works to your checklist and the applicable standard."),
+    ("03", "Report", "Findings with photographs reach you within 24 – 48 hours; laboratory results follow where testing is needed."),
+    ("04", "Act", "Release payment, ship, accept the works or fix the gaps — with an independent record behind your decision."),
 ]
 WHY = [
-    ("One accountable specialist", "A single named expert owns your project from start to finish. No hand-offs, no repeating yourself."),
-    ("Fixed, transparent pricing", "Professional fees, lab fees and government fees itemised upfront. What we quote is what you pay."),
-    ("Speed without shortcuts", "Pre-checked documents and the right lab first time mean fewer queries and faster grants."),
-    ("Every market, one partner", "Indian, European, American, Gulf and African approvals coordinated by the same team."),
-    ("Real-time updates", "Weekly status reports and a direct line to your specialist — on WhatsApp, email or phone."),
-    ("Long-term care", "Renewal reminders, model additions and regulatory alerts long after the certificate arrives."),
+    ("Independent, always", "We work for whoever appoints us and have no stake in whether goods pass or fail."),
+    ("Reports in 24 – 48 hours", "Clear findings, photographs and a pass / fail call, fast enough to act on."),
+    ("Accredited laboratories", "Samples are analysed at ISO/IEC 17025-accredited partner laboratories."),
+    ("Inspectors where you need them", "Factories, ports, rail sidings, mines and project sites across India."),
+    ("Evidence you can use", "Geo-tagged photographs, seal numbers and signed findings that hold up with buyers, banks and customs."),
+    ("Fixed, written fees", "Per inspection, per man-day or per programme — agreed before we start."),
 ]
-INDUSTRIES = [("Electronics & IT", "ind-electronics"), ("Electrical & lighting", "ind-electrical"), ("Machinery", "ind-machinery"),
-              ("Automotive & EV", "ind-automotive"), ("Medical devices", "ind-medical"), ("Pharma & AYUSH", "ind-pharma"),
-              ("Food & beverage", "ind-food"), ("Textiles & apparel", "ind-textiles"), ("Chemicals", "ind-chemicals"),
-              ("Construction & steel", "ind-construction"), ("Consumer goods & export", "ind-consumer"), ("Software & SaaS", "ind-saas")]
+INDUSTRIES = [("Ports & shipping", "export-port"), ("Metals & scrap recycling", "scrap-metal"), ("Power & coal", "coal"),
+              ("Infrastructure & construction", "infra-site"), ("Water & utilities", "water-plant"), ("Machinery & capital goods", "ind-machinery"),
+              ("Electrical & electronics", "ind-electrical"), ("Food processing & catering", "ind-food"), ("Grain, feed & agri trade", "grain"),
+              ("Chemicals & process plants", "ind-chemicals"), ("Pharma & dairy", "ind-pharma"), ("Banks, insurers & legal", "about-engineers")]
 
-CAT_IMG = {
-    "management-system-certification": "cat-msys", "industry-specific-certification": "cat-industry",
-    "product-certification": "cat-product", "customer-compliance-audit": "cat-audit", "business-process-training": "cat-training",
-    "accreditation": "cat-accreditation", "inspection-services": "cat-inspection", "compliance-reports": "cat-report",
-    "information-security": "cat-security",
-}
-ARTICLE_IMG = {"bis-vs-isi-explained": "cat-product", "ce-marking-in-six-steps": "ind-electronics", "preparing-for-iso-stage-2": "cat-msys",
-               "cbam-for-indian-exporters": "ind-construction", "soc2-vs-iso27001": "cat-security", "epr-plastic-packaging": "ind-consumer"}
-KEYWORD_IMG = [
-    (("food", "fssai", "haccp", "fssc", "brcgs", "kosher", "halal", "eat right", "globalg", "organic", "proterra", "fairtrade"), "ind-food"),
-    (("medical", "device", "510", "drug", "cosmetic", "cdsco", "ayush", "icmed", "who", "nabh", "15189", "gmp", "sfda", "health canada"), "ind-medical"),
-    (("textile", "gots", "oeko", "grs", "leather", "slcp", "higg", "scope cert", "sedex", "smeta", "bsci"), "ind-textiles"),
-    (("automotive", "vehicle", "iatf", "e-mark", "ais", "aerospace", "as9100"), "ind-automotive"),
-    (("machinery", "pressure", "atex", "scheme-x", "pellet", "pallet", "esd"), "ind-machinery"),
-    (("chemical", "reach", "kkdik", "rohs"), "ind-chemicals"),
-    (("cable", "electrical", "ul ", "etl", "csa", "vde", "nema", "basec", "kitemark"), "ind-electrical"),
-    (("steel", "weld", "construction", "bre", "cares", "fire", "vds", "fm global", "wras", "dinplus", "cbam", "carbon", "lca"), "ind-construction"),
-    (("telecom", "tec", "wireless", "wpc", "fcc", "electronics", "crs", "kc mark", "ccc", "bis certification", "it security"), "ind-electronics"),
-    (("saso", "saber", "soncap", "kucas", "nom", "eac", "gulf", "emirates", "export", "pvoc", "container", "shipment"), "export-port"),
-]
+CAT_IMG = {c["slug"]: c["img"] for c in CATEGORIES}
 
 
 def service_image(s):
-    hay = (" ".join([s["name"], s["full"], s["blurb"]] + s["tags"]) + " ").lower()
-    if s["cat"] in ("product-certification", "industry-specific-certification", "customer-compliance-audit"):
-        for keys, im in KEYWORD_IMG:
-            if any(k in hay for k in keys):
-                return im
-    return CAT_IMG[s["cat"]]
+    return s.get("img") or CAT_IMG[s["cat"]]
 
 
 def split_words(text, start=0):
@@ -321,39 +305,42 @@ def split_words(text, start=0):
 # ---------------------------------------------------------------- pages
 def build_home():
     n_services = len(SERVICES)
-    marks = ["BIS", "ISI Mark", "BIS CRS", "CE Marking", "UKCA", "UL", "FCC", "US FDA", "ISO 9001", "ISO 27001", "ISO 14001", "HACCP",
-             "FSSC 22000", "SASO", "EAC", "CCC", "WPC", "EPR", "SOC 2", "NABL", "SMETA", "GOTS"]
+    marks = ["Pre-shipment inspection", "Loading supervision", "Metal scrap PSI", "Radiation survey", "Coal sampling", "Draft survey",
+             "Structural NDT", "Thermal imaging", "Drone survey", "Water networks", "Plant efficiency", "Valuation",
+             "Chartered Engineer certificate", "Conformity assessment", "CE marking", "SASO / GSO", "FSSAI audit", "Hygiene rating",
+             "Eat Right", "FoSTaC training", "Grain superintendence"]
     marquee = "".join("<span>%s</span>" % m for m in marks) * 2
     cats = "".join("""<a class="scard reveal spot" href="{h}"><div class="scard-img">{im}<span class="scard-num">{n}</span></div>
 <div class="scard-body"><h3>{t}</h3><p>{s}</p><div class="scard-foot"><span class="count">{c} services</span><span class="arrow">{a}</span></div></div></a>""".format(
         h=href(c["slug"]), n=c["num"], a=ARROW, t=e(c["name"]), s=e(c["short"]), c=len(c["items"]),
-        im=img(CAT_IMG[c["slug"]], c["name"], "", "(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw")) for c in CATEGORIES)
-    popular = ["bis-certification", "isi-mark", "bis-crs", "ce-marking", "iso-9001", "iso-27001", "ul-certification", "fda-food-registration",
-               "wpc-eta", "epr-registration", "saso-saber", "haccp", "soc-2", "nabl-accreditation", "smeta-audit", "carbon-footprint"]
+        im=img(c["img"], c["name"], "", "(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw")) for c in CATEGORIES)
+    popular = ["pre-shipment-inspection", "psi-india-metal-scrap", "coal-coke-inspection", "infrastructure-inspection",
+               "chartered-engineer-certificate", "valuation-appraisal", "product-conformity-assessment", "ce-marking",
+               "fssai-third-party-audit", "hygiene-rating-audit", "food-safety-training", "grain-feed-superintendence"]
     chips = "".join('<a class="chip reveal" href="%s">%s %s</a>' % (href(s), e(SVC[s]["name"]), ARROW) for s in popular)
     why = "".join('<div class="feature reveal"><div class="ic">%s</div><div><h3>%s</h3><p>%s</p></div></div>' % (ICONS[i % 6], t, x)
                   for i, (t, x) in enumerate(WHY))
-    inds = "".join('<a class="itile reveal" href="services.html">%s<span class="itile-n">%02d</span><span class="itile-t">%s</span></a>'
+    inds = "".join('<a class="itile reveal" href="clients.html">%s<span class="itile-n">%02d</span><span class="itile-t">%s</span></a>'
                    % (img(im, n, "", "(max-width: 640px) 50vw, 25vw"), i + 1, e(n)) for i, (n, im) in enumerate(INDUSTRIES))
     posts = "".join(post_card(a) for a in ARTICLES[:3])
-    countries = "".join('<a class="chip chip-glass" href="%s">%s</a>' % (href("country-" + c[0]), e(c[1])) for c in COUNTRIES[:10])
+    progs = "".join('<a class="chip chip-glass" href="%s">%s</a>' % (href(s), e(l)) for l, s in PROGRAMMES)
     steps = "".join('<div class="step reveal"><div class="k">%s</div><h3>%s</h3><p>%s</p></div>' % x for x in HOW)
     content = """
 <section class="hero hero-home">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow fade-in" style="--i:0">Certification &amp; compliance partner</span>
+      <span class="eyebrow fade-in" style="--i:0">Third-party inspection &amp; verification</span>
       <h1 class="split-words">{h1a} <em>{h1b}</em> {h1c}</h1>
-      <p class="lead fade-in" style="--i:6">BIS, ISO, CE, FDA and {n}+ other approvals — scoped, managed and delivered by one specialist engineering team, so you can get to market and stay there.</p>
+      <p class="lead fade-in" style="--i:6">Independent inspectors, engineers and auditors for cargo, commodities, structures, machinery and food businesses — on site where you need us, with a clear report within 48 hours.</p>
       <div class="hero-actions fade-in" style="--i:7">
-        <a class="btn btn-primary magnetic" href="contact.html">Get a free assessment {a}</a>
+        <a class="btn btn-primary magnetic" href="contact.html">Book an inspection {a}</a>
         <a class="btn btn-ghost" href="services.html">Explore services</a>
       </div>
       <div class="hero-trust fade-in" style="--i:8">
-        <div><strong data-count="{n}" data-suffix="+">0</strong>certification schemes</div>
-        <div><strong data-count="{cc}">0</strong>country guides</div>
-        <div><strong data-count="24" data-suffix="h">0</strong>response to every enquiry</div>
+        <div><strong data-count="{n}">0</strong>inspection services</div>
+        <div><strong data-count="{nc}">0</strong>specialist practices</div>
+        <div><strong data-count="48" data-suffix="h">0</strong>typical report turnaround</div>
       </div>
     </div>
     <div class="collage" data-tilt>
@@ -362,14 +349,14 @@ def build_home():
       <div class="c-sub reveal-img" style="--d:.35s">{im_sub}</div>
       <div class="c-tag reveal-img" style="--d:.55s">{im_tag}</div>
       <div class="badge b1" data-depth="18">
-        <span class="b-ic">{check}</span><div><b>Documents verified</b><small>Technical file · 42 items</small></div>
+        <span class="b-ic">{check}</span><div><b>Seal verified</b><small>Container 40HC · lot 3 of 12</small></div>
       </div>
       <div class="badge b2" data-depth="-14">
-        <div class="b-row"><b>Lab testing</b><small>In progress</small></div>
+        <div class="b-row"><b>Sampling</b><small>In progress</small></div>
         <div class="bar"><span></span></div>
       </div>
       <div class="badge b3" data-depth="10">
-        <span class="b-ic amber">{check}</span><div><b>Certificate issued</b><small>Ready to ship</small></div>
+        <span class="b-ic amber">{check}</span><div><b>Inspection certificate</b><small>Issued · ready to ship</small></div>
       </div>
       <div class="sparks" aria-hidden="true">{sparks}</div>
     </div>
@@ -379,14 +366,14 @@ def build_home():
 <div class="marquee" aria-hidden="true"><div class="marquee-track">{marquee}</div></div>
 
 <section><div class="container">
-  <div class="section-head"><div><span class="eyebrow">What we do</span><h2 class="split-on-view">Nine practices. One point of contact.</h2></div>
-  <p class="reveal">From a single product mark to a full management system, every engagement is run by specialists who do nothing else.</p></div>
-  <div class="scard-grid" data-stagger>{cats}</div>
+  <div class="section-head"><div><span class="eyebrow">What we inspect</span><h2 class="split-on-view">Five practices. One independent report.</h2></div>
+  <p class="reveal">From a single container to a city water network, every job is handled by specialists who inspect that kind of asset every day.</p></div>
+  <div class="scard-grid g5" data-stagger>{cats}</div>
 </div></section>
 
 <section class="section-sm bg-surface"><div class="container split">
-  <div><span class="eyebrow">Most requested</span><h2 class="h2" style="margin-top:14px">Popular certifications</h2>
-  <p class="muted" style="margin-top:16px">Jump straight to the guide you need — or browse the full catalogue of {n}+ services.</p>
+  <div><span class="eyebrow">Most requested</span><h2 class="h2" style="margin-top:14px">Popular inspections</h2>
+  <p class="muted" style="margin-top:16px">Go straight to the service you need — or browse all {n} services.</p>
   <a class="link-arrow" href="services.html">View all services {a}</a></div>
   <div class="chips" data-stagger>{chips}</div>
 </div></section>
@@ -394,52 +381,52 @@ def build_home():
 <section class="bg-ink how">
   <div class="how-bg" data-parallax="0.15">{im_how}</div>
   <div class="container" style="position:relative">
-  <div class="section-head"><div><span class="eyebrow">How it works</span><h2>From question to certificate in four steps.</h2></div>
-  <p>A simple, predictable process — whichever certification you need.</p></div>
+  <div class="section-head"><div><span class="eyebrow">How it works</span><h2>From booking to report in four steps.</h2></div>
+  <p>The same simple process, whether it is one container or a year-long programme.</p></div>
   <div class="steps-wrap"><div class="steps-line"><span></span></div><div class="steps" data-stagger>{steps}</div></div>
 </div></section>
 
 <section><div class="container split why">
   <div class="sticky">
-    <span class="eyebrow">Why {brand}</span><h2 class="h2" style="margin-top:14px">A calmer way to get certified.</h2>
-    <p class="lead" style="margin-top:20px">Certification is rarely hard because of the standard. It's hard because of unclear requirements, slow labs and silent regulators. We remove that friction.</p>
+    <span class="eyebrow">Why {brand}</span><h2 class="h2" style="margin-top:14px">Facts you can act on.</h2>
+    <p class="lead" style="margin-top:20px">An inspection is only useful if you trust it and get it in time. We send experienced people, report plainly and stay independent of everyone except the facts.</p>
     <div class="why-media reveal-img"><div class="why-img" data-parallax="-0.08">{im_why}</div>
-      <div class="why-card"><strong data-count="1">0</strong><span>named specialist from first call to final certificate</span></div></div>
+      <div class="why-card"><strong data-count="0">0</strong><span>stake in whether the goods pass or fail</span></div></div>
   </div>
   <div class="features" data-stagger>{why}</div>
 </div></section>
 
 <section class="section-sm bg-warm"><div class="container">
-  <div class="section-head"><div><span class="eyebrow">Industries</span><h2>Built for regulated products.</h2></div>
-  <p class="reveal">Deep, hands-on experience across the sectors where compliance decides who gets to sell.</p></div>
+  <div class="section-head"><div><span class="eyebrow">Industries</span><h2>Where we work.</h2></div>
+  <p class="reveal">Ports, plants, project sites and kitchens — wherever an independent check protects money, safety or reputation.</p></div>
   <div class="itile-grid" data-stagger>{inds}</div>
 </div></section>
 
 <section class="band">
   <div class="band-bg" data-parallax="0.22">{im_port}</div>
   <div class="container band-inner">
-    <span class="eyebrow">Export compliance</span>
-    <h2 class="split-on-view">Shipping abroad? We know the paperwork at the other end.</h2>
-    <p class="reveal">Country-by-country guidance for {cc} markets — from CE and UL to SASO, SONCAP and EAC.</p>
-    <div class="chips reveal">{countries}</div>
-    <a class="btn btn-light reveal" href="countries.html">All country guides {a}</a>
+    <span class="eyebrow">Regulated programmes</span>
+    <h2 class="split-on-view">Shipping into a regulated market? We know what customs will ask for.</h2>
+    <p class="reveal">Pre-shipment and conformity programmes for India, Egypt, Malaysia, Saudi Arabia and the EU — plus food-safety and grain-trade schemes.</p>
+    <div class="chips reveal">{progs}</div>
+    <a class="btn btn-light reveal" href="{trade}">Trade &amp; shipment inspection {a}</a>
   </div>
 </section>
 
 <section><div class="container">
-  <div class="section-head"><div><span class="eyebrow">Insights</span><h2>Plain-English guides.</h2></div>
+  <div class="section-head"><div><span class="eyebrow">Insights</span><h2>Notes from the field.</h2></div>
   <a class="link-arrow" href="insights.html">All articles {a}</a></div>
   <div class="post-grid" data-stagger>{posts}</div>
 </div></section>
 
 <section class="bg-warm quote-sec"><div class="container split">
   <div>
-    <span class="eyebrow">Free assessment</span><h2 class="h2" style="margin-top:14px">Tell us what you make. We'll map every approval.</h2>
-    <p class="lead" style="margin-top:20px">Within one business day you'll have the approvals you need, a realistic timeline and a fixed, itemised quote.</p>
+    <span class="eyebrow">Book an inspection</span><h2 class="h2" style="margin-top:14px">Tell us what, where and when.</h2>
+    <p class="lead" style="margin-top:20px">We confirm the scope, the inspector and a fixed fee the same business day — and attend with as little as 48 hours' notice.</p>
     <ul class="checklist" style="margin-top:28px">
-      <li>{check}<span>No obligation, no cost for the assessment</span></li>
-      <li>{check}<span>Professional, lab and government fees itemised</span></li>
-      <li>{check}<span>One named specialist for your whole project</span></li>
+      <li>{check}<span>Your checklist, or one we build with you</span></li>
+      <li>{check}<span>Inspection, travel and lab fees shown separately</span></li>
+      <li>{check}<span>Photo report within 24 – 48 hours</span></li>
     </ul>
   </div>
   <div class="card quote-card reveal">{form}</div>
@@ -451,22 +438,23 @@ def build_home():
   {faq}
 </div></section>
 {cta}
-""".format(n=n_services, cc=len(COUNTRIES), a=ARROW, check=CHECK, form=enquiry_form(compact=True), marquee=marquee, cats=cats, chips=chips,
-           steps=steps, brand=BRAND["name"], why=why, inds=inds, posts=posts, faq=faq_block(FAQ_HOME), cta=cta_band(), countries=countries,
-           h1a=split_words("Certification,", 1), h1b=split_words("without", 2), h1c=split_words("the guesswork.", 3),
+""".format(n=n_services, nc=len(CATEGORIES), a=ARROW, check=CHECK, form=enquiry_form(compact=True), marquee=marquee, cats=cats, chips=chips,
+           steps=steps, brand=BRAND["name"], why=why, inds=inds, posts=posts, faq=faq_block(FAQ_HOME), cta=cta_band(), progs=progs,
+           trade=href("trade-inspection"),
+           h1a=split_words("Independent", 1), h1b=split_words("eyes", 2), h1c=split_words("on what matters.", 3),
            gear=gear_svg("gear-spin hero-gear"), sparks="".join('<i style="--a:%ddeg;--t:%.2fs"></i>' % (200 + k * 14, 0.9 + (k % 4) * 0.35) for k in range(10)),
-           im_main=img("hero-laser", "Laser cutting machine cutting sheet metal with sparks", "kb", "(max-width: 960px) 100vw, 40vw", True),
-           im_sub=img("hero-lab", "Scientist testing samples in a laboratory", "", "(max-width: 960px) 50vw, 20vw", True),
-           im_tag=img("hero-inspect", "Engineer inspecting equipment in a factory", "", "(max-width: 960px) 40vw, 15vw", True),
-           im_how=img("about-engineers", "", "", "100vw"), im_why=img("about-cnc", "CNC machining workshop", "", "(max-width: 960px) 100vw, 45vw"),
+           im_main=img("hero-inspect", "Inspector examining equipment on a factory floor", "kb", "(max-width: 960px) 100vw, 40vw", True),
+           im_sub=img("export-port", "Container port with cranes loading cargo", "", "(max-width: 960px) 50vw, 20vw", True),
+           im_tag=img("hero-lab", "Laboratory analysis of samples", "", "(max-width: 960px) 40vw, 15vw", True),
+           im_how=img("about-engineers", "", "", "100vw"), im_why=img("ind-construction", "Engineers on a construction site", "", "(max-width: 960px) 100vw, 45vw"),
            im_port=img("export-port", "", "", "100vw"))
-    page("index", "Home", "Independent certification and compliance consultants for BIS, ISI, ISO, CE, UL, FDA and %d+ approvals in India and worldwide." % n_services, content)
+    page("index", "Home", "Independent third-party inspection: pre-shipment, scrap PSI, coal sampling, structural NDT, valuation, Chartered Engineer certificates, conformity and FSSAI audits.", content)
 
 
 def post_card(a):
     return ('<a class="post reveal spot" href="%s"><div class="post-img">%s</div><div class="post-body"><div class="meta"><span class="tag">%s</span><span>%s</span><span>·</span><span>%s read</span></div>'
             '<h3>%s</h3><p>%s</p><span class="link-arrow">Read article %s</span></div></a>'
-            % (href(a["slug"]), img(ARTICLE_IMG.get(a["slug"], "cat-msys"), a["title"], "", "(max-width: 640px) 100vw, 33vw"),
+            % (href(a["slug"]), img(a["img"], a["title"], "", "(max-width: 640px) 100vw, 33vw"),
                e(a["tag"]), e(a["date"]), e(a["read"]), e(a["title"]), e(a["excerpt"]), ARROW))
 
 
@@ -478,41 +466,30 @@ def build_services_index():
         blocks += ('<div class="cat-block reveal"><div><span class="eyebrow">%s</span><h2>%s</h2><p>%s</p>'
                    '<a class="link-arrow" href="%s">Overview %s</a></div><div class="cat-links">%s</div></div>'
                    % (c["num"], e(c["name"]), e(c["short"]), href(c["slug"]), ARROW, links))
-    content = page_hero(crumbs((None, "Services")), "Services", "Everything you need to sell with confidence.",
-                        "%d services across nine practices — covering product marks, management systems, audits, accreditation, inspection, ESG and cyber security." % len(SERVICES), image="hero-laser")
+    content = page_hero(crumbs((None, "Services")), "Services", "Every inspection, in one place.",
+                        "%d services across five practices — trade and shipment inspection, engineering and infrastructure, valuation, conformity and food safety." % len(SERVICES), image="hero-inspect")
     content += '<section style="padding-top:24px"><div class="container">%s</div></section>' % blocks
-    content += cta_band("Not sure where to start?", "Most clients come to us with a product and a deadline. We'll work out the rest together.")
-    page("services", "Services", "All certification, compliance, audit, inspection and training services.", content)
+    content += cta_band("Not sure which inspection you need?", "Describe the goods, asset or site and what you are worried about. We will recommend the right scope.")
+    page("services", "Services", "All inspection, verification, valuation, conformity and food-safety services.", content)
 
 
 def build_category(c):
     items = c["items"]
-    tags = []
-    for s in items:
-        for t in s["tags"]:
-            if t not in tags:
-                tags.append(t)
-    toolbar = ""
-    if len(items) > 12:
-        chips = '<button class="chip active" data-filter-tag="all">All</button>' + "".join(
-            '<button class="chip" data-filter-tag="%s">%s</button>' % (e(t), e(t)) for t in tags)
-        toolbar = ('<div class="toolbar"><label class="search">%s<input data-filter-input type="search" placeholder="Search %d certifications…" aria-label="Search"></label></div>'
-                   '<div class="chips" style="margin:-12px 0 32px">%s</div>' % (SEARCH, len(items), chips))
     cards = "".join(svc_card(s) for s in items)
-    k = KINDS[c["kind"] if c["kind"] in KINDS else "intl"]
-    steps = [(str(i + 1).zfill(2), t, x) for i, (_, t, x) in enumerate(k["steps"][:4])] if c["kind"] != "product" else HOW
-    side = ('<div class="card facts"><dl><div><dt>Services</dt><dd>%d</dd></div><div><dt>Response</dt><dd>Within one business day</dd></div>'
-            '<div><dt>Pricing</dt><dd>Fixed, itemised quote</dd></div><div><dt>Support</dt><dd>One named specialist</dd></div></dl></div>' % len(items))
-    content = page_hero(crumbs(("services", "Services"), (None, c["name"])), "Practice " + c["num"], e(c["name"]), e(c["intro"]), side, image=CAT_IMG[c["slug"]])
+    k = KINDS[c["kind"]]
+    steps = [(str(i + 1).zfill(2), t, x) for i, (_, t, x) in enumerate(k["steps"][:4])]
+    side = ('<div class="card facts"><dl><div><dt>Services</dt><dd>%d</dd></div><div><dt>Booking</dt><dd>48 hours’ notice</dd></div>'
+            '<div><dt>Reports</dt><dd>With photographs, in 24 – 48 h</dd></div><div><dt>Fees</dt><dd>Fixed, agreed upfront</dd></div></dl></div>' % len(items))
+    content = page_hero(crumbs(("services", "Services"), (None, c["name"])), "Practice " + c["num"], e(c["name"]), e(c["intro"]), side, image=c["img"])
     content += """<section><div class="container">
-  <div class="section-head"><div><span class="eyebrow">Catalogue</span><h2>{h}</h2></div><p>Choose a service to see requirements, documents, process and timelines.</p></div>
-  {tb}<div class="svc-grid" data-filter-list>{cards}</div><div class="empty">No matches. Try a different search, or <a href="contact.html" style="text-decoration:underline">ask us</a> — we likely cover it.</div>
+  <div class="section-head"><div><span class="eyebrow">Services</span><h2>{h}</h2></div><p>Choose a service to see what we check, how it works and typical timelines.</p></div>
+  <div class="svc-grid">{cards}</div>
 </div></section>
 <section class="bg-ink"><div class="container">
-  <div class="section-head"><div><span class="eyebrow">Our approach</span><h2>How we work.</h2></div><p>Clear stages, clear owners, no surprises.</p></div>
+  <div class="section-head"><div><span class="eyebrow">Our approach</span><h2>How it works.</h2></div><p>Clear steps, clear owners, no surprises.</p></div>
   {steps}
 </div></section>
-{cta}""".format(h="Services in this practice", tb=toolbar, cards=cards, steps=steps_block(steps), cta=cta_band())
+{cta}""".format(h="In this practice", cards=cards, steps=steps_block(steps), cta=cta_band())
     page(c["slug"], c["name"], c["short"], content)
 
 
@@ -520,26 +497,24 @@ def build_service(s):
     c = CAT[s["cat"]]
     k = KINDS[s["kind"]]
     name = s["name"]
-    facts = [("Category", c["name"])]
+    facts = [("Practice", c["name"])]
     if s["region"]:
-        facts.append(("Market", s["region"]))
+        facts.append(("Where", s["region"]))
     if s["timeline"]:
-        facts.append(("Typical time", s["timeline"]))
-    if s["validity"]:
-        facts.append(("Validity", s["validity"]))
+        facts.append(("Timing", s["timeline"]))
     facts.append(("Who it's for", s["who"]))
     side = '<div class="card facts"><dl>%s</dl></div>' % "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(a), e(b)) for a, b in facts)
     hero = page_hero(crumbs(("services", "Services"), (c["slug"], c["name"]), (None, name)), s["full"], e(name), e(s["blurb"]), side, image=service_image(s))
 
     overview = """<section><div class="container split">
-  <div class="sticky"><span class="eyebrow">Overview</span><h2 class="h2" style="margin-top:14px">What is {n}?</h2>
+  <div class="sticky"><span class="eyebrow">Overview</span><h2 class="h2" style="margin-top:14px">About {n}.</h2>
     <div class="side-img reveal-img">{im}</div></div>
   <div class="prose">
     <p>{blurb}</p>
-    <p><strong>Who needs it:</strong> {who}</p>
-    <p>Requirements vary with the product, its intended use and where it will be sold. That is why every {brand} engagement starts with a short scoping call: we confirm whether {n} applies to you, which standard or scheme governs it, and the most efficient route to approval — before you commit to any testing or fees.</p>
-    <p>From there, a dedicated specialist manages the entire process — documentation, testing, applications, audits and every question from the issuing body — and keeps you updated weekly until the certificate is in your hands.</p>
-    <div class="hero-actions" style="margin-top:28px"><a class="btn btn-primary" href="contact.html">Get a quote for {n} {a}</a></div>
+    <p><strong>Who it's for:</strong> {who}</p>
+    <p>Every job starts with a short scoping call. We confirm what has to be checked, the standard or contract it is checked against, the location and the date — and send a fixed, written fee before anyone travels.</p>
+    <p>On the day, a qualified {brand} inspector works to the agreed checklist, records findings with photographs and, where needed, draws samples for an accredited laboratory. You receive a clear report you can act on — and share with buyers, banks or authorities.</p>
+    <div class="hero-actions" style="margin-top:28px"><a class="btn btn-primary" href="contact.html">Book {n} {a}</a></div>
   </div>
 </div></section>""".format(n=e(name), blurb=e(s["blurb"]), who=e(s["who"]), brand=BRAND["name"], a=ARROW,
                                     im=img(service_image(s), name, "", "(max-width: 960px) 100vw, 40vw"))
@@ -547,25 +522,25 @@ def build_service(s):
     benefits = "".join('<div class="feature reveal"><div class="ic">%s</div><div><h3>%s</h3><p>%s</p></div></div>' % (ICONS[i % 6], e(t), e(x))
                        for i, (t, x) in enumerate(k["benefits"]))
     benefits_sec = """<section class="bg-surface"><div class="container">
-  <div class="section-head"><div><span class="eyebrow">Benefits</span><h2>Why it matters.</h2></div><p>What {n} does for your business beyond ticking a box.</p></div>
+  <div class="section-head"><div><span class="eyebrow">Benefits</span><h2>Why it matters.</h2></div><p>What an independent {n} gives you.</p></div>
   <div class="features">{b}</div>
 </div></section>""".format(n=e(name), b=benefits)
 
-    docs = "".join('<li>%s<span>%s</span></li>' % (CHECK, e(d)) for d in k["docs"])
+    docs = "".join('<li>%s<span>%s</span></li>' % (CHECK, e(d)) for d in s["points"])
     depends = "".join('<li>%s<span>%s</span></li>' % (CHECK, e(d)) for d in k["depends"])
-    docs_title = k.get("docs_title", "Documents required")
+    docs_title = k.get("docs_title", "What we check")
     docs_sec = """<section><div class="container split">
-  <div><span class="eyebrow">{dt}</span><h2 class="h2" style="margin-top:14px">{dt}.</h2>
-  <p class="muted" style="margin-top:16px">A typical checklist. Your specialist will send a version tailored to your exact product and situation.</p>
-  <div class="card" style="padding:26px;margin-top:32px"><h3 style="font-size:17px;margin-bottom:14px">Scope and effort depend on</h3><ul class="checklist">{dep}</ul></div></div>
+  <div><span class="eyebrow">Scope</span><h2 class="h2" style="margin-top:14px">{dt}.</h2>
+  <p class="muted" style="margin-top:16px">A typical scope. We tailor the checklist to your contract, product and site.</p>
+  <div class="card" style="padding:26px;margin-top:32px"><h3 style="font-size:17px;margin-bottom:14px">Scope and fee depend on</h3><ul class="checklist">{dep}</ul></div></div>
   <ul class="checklist">{docs}</ul>
 </div></section>""".format(dt=e(docs_title), dep=depends, docs=docs)
 
     tl = "".join('<div class="tl reveal"><div class="when">%s</div><div class="dot"></div><div class="body"><h3>%s</h3><p>%s</p></div></div>' % (e(w), e(t), e(x))
                  for w, t, x in k["steps"])
     process = """<section class="bg-warm"><div class="container split">
-  <div class="sticky"><span class="eyebrow">Process</span><h2 class="h2" style="margin-top:14px">How we get you there.</h2>
-  <p class="muted" style="margin-top:16px">Indicative timeline. Actual timing depends on sample readiness, lab capacity and the issuing body.</p></div>
+  <div class="sticky"><span class="eyebrow">Process</span><h2 class="h2" style="margin-top:14px">How it works.</h2>
+  <p class="muted" style="margin-top:16px">Indicative timing. Actual timing depends on location, access and any laboratory testing.</p></div>
   <div class="timeline">{tl}</div>
 </div></section>""".format(tl=tl)
 
@@ -575,57 +550,34 @@ def build_service(s):
   {f}
 </div></section>""".format(n=e(name), f=faq_block(faqs))
 
-    related = [x for x in c["items"] if x["slug"] != s["slug"]]
-    same_tag = [x for x in related if set(x["tags"]) & set(s["tags"])]
-    rel = (same_tag + [x for x in related if x not in same_tag])[:3]
+    others = [x for x in SERVICES if x["slug"] != s["slug"]]
+    same_tag = sorted([x for x in others if set(x["tags"]) & set(s["tags"])],
+                      key=lambda x: (-len(set(x["tags"]) & set(s["tags"])), x["cat"] != s["cat"]))
+    rel = (same_tag + [x for x in others if x["cat"] == s["cat"] and x not in same_tag])[:3]
     rel_sec = ""
     if rel:
         rel_sec = """<section class="bg-surface"><div class="container">
-  <div class="section-head"><div><span class="eyebrow">Related</span><h2>You may also need.</h2></div><a class="link-arrow" href="{h}">All {c} {a}</a></div>
+  <div class="section-head"><div><span class="eyebrow">Related</span><h2>You may also need.</h2></div><a class="link-arrow" href="services.html">All services {a}</a></div>
   <div class="svc-grid">{cards}</div>
-</div></section>""".format(h=href(c["slug"]), c=e(c["name"].lower()), a=ARROW, cards="".join(svc_card(x) for x in rel))
+</div></section>""".format(a=ARROW, cards="".join(svc_card(x) for x in rel))
     content = hero + overview + benefits_sec + docs_sec + process + faq + rel_sec + '<div style="height:112px"></div>' + cta_band(
-        "Let's get your %s sorted." % e(name))
+        "Book your %s." % e(name))
     page(s["slug"], "%s — %s" % (name, s["full"]), s["blurb"], content, active=s["cat"])
 
 
-def build_countries():
-    cards = "".join('<a class="country reveal" href="%s"><span class="code">%s</span><div><h3>%s</h3><small>%s</small></div></a>'
-                    % (href("country-" + slug), code, e(nm), "%d related services" % len(rel) if rel else "Guidance available")
-                    for slug, nm, code, _, rel in COUNTRIES)
-    content = page_hero(crumbs(("services", "Services"), (None, "Country guides")), "Country guides", "Selling abroad? Start here.",
-                        "Each export market has its own regulators, marks and paperwork. Pick a country to see what typically applies — then let us confirm it for your product.", image="export-port")
-    content += '<section><div class="container"><div class="country-grid">%s</div></div></section>' % cards + cta_band(
-        "Exporting to a market not listed?", "We support approvals in more than 50 countries. Tell us where you are headed.")
-    page("countries", "Country guides", "Certification requirements by export market.", content, active="countries")
-    for slug, nm, code, text, rel in COUNTRIES:
-        cards = "".join(svc_card(SVC[r]) for r in rel if r in SVC)
-        body = ('<section><div class="container"><div class="section-head"><div><span class="eyebrow">Key approvals</span><h2>Services for %s.</h2></div>'
-                '<p>Typical requirements. Exact obligations depend on your product category and HS code.</p></div><div class="svc-grid">%s</div></div></section>'
-                % (e(nm), cards)) if cards else (
-                '<section><div class="container prose"><p>Requirements in %s change frequently and depend heavily on product category. '
-                'Contact us with your product details and we will confirm the current approval route, the local body involved and a realistic timeline.</p>'
-                '<a class="btn btn-primary" href="contact.html">Ask about %s %s</a></div></section>' % (e(nm), e(nm), ARROW))
-        side = ('<div class="card facts"><dl><div><dt>Market</dt><dd>%s</dd></div><div><dt>Code</dt><dd>%s</dd></div>'
-                '<div><dt>Services</dt><dd>%d listed</dd></div></dl></div>' % (e(nm), code, len(rel)))
-        content = page_hero(crumbs(("countries", "Country guides"), (None, nm)), "Country guide", "Certification for %s" % e(nm), e(text), side, image="export-port") + body + cta_band(
-            "Shipping to %s soon?" % e(nm))
-        page("country-" + slug, "Certification for %s" % nm, text, content, active="countries")
-
-
 def build_insights():
-    content = page_hero(crumbs((None, "Insights")), "Insights", "Notes from the certification desk.",
-                        "Practical, jargon-free guides on product approvals, ISO standards, ESG and security — written by the people who do the work.", image="cat-training")
+    content = page_hero(crumbs((None, "Insights")), "Insights", "Notes from the field.",
+                        "Practical guides on shipment inspection, scrap imports, commodity sampling, structures, machinery and food safety — written by the people who do the work.", image="hero-lab")
     content += '<section><div class="container"><div class="post-grid">%s</div></div></section>' % "".join(post_card(a) for a in ARTICLES)
     content += cta_band("Have a question we haven't covered?")
-    page("insights", "Insights", "Guides and updates on certification and compliance.", content, active="insights")
+    page("insights", "Insights", "Guides on inspection, sampling, valuation and food safety.", content, active="insights")
     for a in ARTICLES:
         body = ""
         for t, x in a["body"]:
             body += "<%s>%s</%s>" % (t, e(x), t)
         others = [o for o in ARTICLES if o["slug"] != a["slug"]][:3]
         content = page_hero(crumbs(("insights", "Insights"), (None, a["tag"])), "%s · %s · %s read" % (a["tag"], a["date"], a["read"]),
-                            e(a["title"]), e(a["excerpt"]), image=ARTICLE_IMG.get(a["slug"], "cat-msys"))
+                            e(a["title"]), e(a["excerpt"]), image=a["img"])
         content += '<div class="article-body"><div class="container"><article class="prose">%s</article></div></div>' % body
         content += ('<section class="bg-surface"><div class="container"><div class="section-head"><div><span class="eyebrow">Keep reading</span><h2>More insights.</h2></div></div>'
                     '<div class="post-grid">%s</div></div></section><div style="height:112px"></div>' % "".join(post_card(o) for o in others))
@@ -635,26 +587,26 @@ def build_insights():
 
 def build_about():
     values = [
-        ("01", "Clarity first", "We explain requirements in plain language and put every cost in writing before work starts."),
-        ("02", "Ownership", "One specialist owns your project. If something stalls, they chase it — not you."),
-        ("03", "Integrity", "We never promise outcomes that only a regulator can decide, and we never cut corners to hit a date."),
+        ("01", "Independence", "We report what we find. Our fee never depends on the result, and we decline work where we have a conflict."),
+        ("02", "Evidence", "Every finding is backed by a photograph, a measurement or a laboratory result — not an impression."),
+        ("03", "Speed", "An inspection report is only useful before the decision is made. We work to get it to you in time."),
     ]
     v = "".join('<div class="value reveal"><div class="k">%s</div><h3>%s</h3><p>%s</p></div>' % x for x in values)
-    content = page_hero(crumbs((None, "About")), "Our story", "We make compliance the easy part of growing.",
-                        "%s is an independent certification and compliance partner. We help manufacturers, importers, exporters and service businesses get the approvals they need — and keep them." % BRAND["name"], image="about-cnc")
+    content = page_hero(crumbs((None, "About")), "Our story", "Independent eyes, on site, when it matters.",
+                        "%s is a third-party inspection, verification and assessment company. We inspect goods, cargo, structures, machinery and food businesses for the people who need to rely on them." % BRAND["name"], image="hero-inspect")
     content += """<section><div class="container split">
-  <div class="sticky"><span class="eyebrow">Why we exist</span><h2 class="h2" style="margin-top:14px">Good products shouldn't wait on paperwork.</h2></div>
+  <div class="sticky"><span class="eyebrow">Why we exist</span><h2 class="h2" style="margin-top:14px">Decisions are only as good as the facts behind them.</h2></div>
   <div class="prose">
-    <p>Every year, excellent products sit in warehouses because a certificate is missing, a lab report was rejected or an application went unanswered. Founders and plant heads lose weeks deciphering portals and standards that were never written for them.</p>
-    <p>We started {b} to fix that. Our team brings together product certification engineers, ISO lead auditors, food-safety experts, ESG analysts and security professionals under one roof. Whatever you need certified, there is someone here who does exactly that, every day.</p>
-    <h2>How we are different</h2>
+    <p>Buyers release payments for goods they have never seen. Lenders fund buildings they will never walk through. Importers sign for machinery on the other side of the world. In every case, someone needs an independent person on site to look, measure, sample and report.</p>
+    <p>We started {b} to be that person. Our team brings together trade inspectors, civil and mechanical engineers, Chartered Engineers and valuers, and food-safety auditors — each working in the field they know best.</p>
+    <h2>How we work</h2>
     <ul>
-      <li><strong>Scoping before selling.</strong> We tell you what you actually need — including when you need less than you thought.</li>
-      <li><strong>One team, many markets.</strong> Indian, European, North American, Gulf and African approvals from a single partner.</li>
-      <li><strong>Fixed quotes.</strong> Our fee, lab fees and government fees itemised separately and agreed upfront.</li>
-      <li><strong>We stay.</strong> Renewals, surveillance audits, new models and regulatory changes handled long after the first certificate.</li>
+      <li><strong>Scope first.</strong> We agree exactly what will be checked, against which standard, before anyone travels.</li>
+      <li><strong>Qualified people.</strong> Inspectors are matched to the job — a coal sampler is not sent to audit a kitchen.</li>
+      <li><strong>Accredited testing.</strong> Samples go to ISO/IEC 17025-accredited partner laboratories.</li>
+      <li><strong>Plain reporting.</strong> Clear findings, photographs and a straightforward conclusion within 24 – 48 hours.</li>
     </ul>
-    <p>We are a consulting and facilitation firm. Certificates are issued by regulators and accredited certification bodies; our job is to make sure you are ready, your file is right and nothing stalls along the way.</p>
+    <p>Where a government programme requires inspection by an approved or recognised agency, we tell you upfront how the certificate is issued and by whom.</p>
   </div>
 </div></section>
 <section class="bg-surface"><div class="container">
@@ -662,23 +614,23 @@ def build_about():
   <div class="values">{v}</div>
 </div></section>
 <section class="bg-ink"><div class="container">
-  <div class="section-head"><div><span class="eyebrow">By the numbers</span><h2>Built for breadth.</h2></div></div>
+  <div class="section-head"><div><span class="eyebrow">At a glance</span><h2>Built for the field.</h2></div></div>
   {steps}
 </div></section>
 {cta}""".format(b=BRAND["name"], v=v, cta=cta_band(),
-                steps=steps_block([(str(len(SERVICES)) + "+", "Services", "Across product, system, audit, accreditation, ESG and security."),
-                                   ("9", "Practices", "Each led by a specialist who works only in that field."),
-                                   (str(len(COUNTRIES)), "Country guides", "Covering the export markets our clients ask about most."),
-                                   ("1", "Point of contact", "A named specialist for every project, start to finish.")]))
+                steps=steps_block([(str(len(SERVICES)), "Services", "Across trade, engineering, valuation, conformity and food."),
+                                   (str(len(CATEGORIES)), "Practices", "Each led by a specialist in that field."),
+                                   ("48h", "Reports", "Typical turnaround from inspection to report."),
+                                   ("0", "Conflicts", "Independent of buyers, sellers and contractors alike.")]))
     page("about", "About us", "Who we are, what we believe and how we work.", content)
 
 
 def build_team():
     m = "".join('<div class="member reveal"><div class="ph">Photo</div><h3>Name Surname</h3><div class="role">%s</div><p>%s</p></div>' % (e(r), e(d)) for r, d in TEAM)
-    content = page_hero(crumbs(("about", "About"), (None, "Leadership")), "Leadership", "The people behind every certificate.",
-                        "Engineers, auditors and regulatory specialists who have spent their careers on the details that get products approved.", image="about-engineers")
+    content = page_hero(crumbs(("about", "About"), (None, "Leadership")), "Leadership", "The people behind every report.",
+                        "Inspectors, engineers and auditors who have spent their careers on factory floors, quaysides and project sites.", image="about-engineers")
     content += '<section><div class="container"><div class="team-grid">%s</div></div></section>' % m
-    content += cta_band("Want to work with us?", "We are always looking for experienced auditors, engineers and compliance specialists.")
+    content += cta_band("Want to inspect with us?", "We are always looking for experienced inspectors, engineers, samplers and food-safety auditors.")
     page("team", "Leadership", "Meet the leadership team.", content, active="team")
 
 
@@ -686,53 +638,53 @@ def build_clients():
     inds = "".join('<a class="itile reveal" href="services.html">%s<span class="itile-n">%02d</span><span class="itile-t">%s</span></a>'
                    % (img(im, n, "", "(max-width: 640px) 50vw, 25vw"), i + 1, e(n)) for i, (n, im) in enumerate(INDUSTRIES))
     logos = "".join("<div>Client logo</div>" for _ in range(12))
-    content = page_hero(crumbs(("about", "About"), (None, "Clients")), "Clients & industries", "Trusted by makers of regulated products.",
-                        "From first-time exporters to listed manufacturers, our clients share one thing: products that must meet a standard before they can be sold.", image="ind-food")
+    content = page_hero(crumbs((None, "Industries")), "Industries", "Wherever an independent check protects value.",
+                        "Exporters, importers, traders, power plants, developers, lenders, insurers and food businesses rely on our findings.", image="export-port")
+    content += '<section class="bg-warm"><div class="container"><div class="section-head"><div><span class="eyebrow">Industries</span><h2>Sectors we serve.</h2></div></div><div class="itile-grid" data-stagger>%s</div></div></section>' % inds
     content += '<section><div class="container"><div class="section-head"><div><span class="eyebrow">Clients</span><h2>Who we work with.</h2></div></div><div class="logo-wall">%s</div></div></section>' % logos
-    content += '<section class="bg-warm"><div class="container"><div class="section-head"><div><span class="eyebrow">Industries</span><h2>Sectors we serve.</h2></div></div><div class="itile-grid" data-stagger>%s</div></div></section><div style="height:112px"></div>' % inds
     content += cta_band()
-    page("clients", "Clients & industries", "Industries and clients we serve.", content, active="clients")
+    page("clients", "Industries", "Industries and clients we inspect for.", content, active="clients")
 
 
 def build_partners():
     groups = [
-        ("Accredited certification bodies", "We work with IAF-member accredited certification bodies for ISO and sector-scheme audits, and help you choose one whose accreditation your customers recognise."),
-        ("Recognised testing laboratories", "Our lab network includes NABL-accredited and regulator-recognised labs in India, and ILAC-accredited labs overseas for international schemes."),
-        ("Notified & approved bodies", "For CE, UKCA and other third-party schemes we coordinate with notified and approved bodies across Europe and the UK."),
-        ("Local representatives & agents", "Where markets require a local agent, importer of record or authorised representative, we arrange vetted partners."),
-        ("Inspection & audit networks", "Qualified inspectors and auditors across India's manufacturing clusters for inspections, social audits and factory evaluations."),
-        ("Technology partners", "Compliance and GRC platforms that automate evidence collection for security and ESG programmes."),
+        ("Accredited laboratories", "Samples are analysed at ISO/IEC 17025-accredited laboratories for coal, minerals, metals, construction materials, water and food."),
+        ("Inspector network", "Qualified inspectors and samplers at India's main ports, rail sidings and manufacturing clusters."),
+        ("Overseas inspection partners", "Vetted local inspectors at overseas loading points who work to our procedures and report format."),
+        ("Notified & certification bodies", "For CE marking and Gulf product schemes we coordinate with the notified or certification body involved."),
+        ("Chartered Engineers & valuers", "Registered professionals for machinery certification and valuation assignments."),
+        ("Food-safety trainers", "Qualified trainers for FoSTaC, HACCP and hygiene courses across sectors."),
     ]
     feats = "".join('<div class="feature reveal"><div class="ic">%s</div><div><h3>%s</h3><p>%s</p></div></div>' % (ICONS[i % 6], e(t), e(x)) for i, (t, x) in enumerate(groups))
-    content = page_hero(crumbs(("about", "About"), (None, "Partners")), "Certification partners", "The right body, the right lab, first time.",
-                        "Choosing the wrong lab or certification body is the most expensive mistake in certification. Our partner network means you never have to guess.", image="hero-lab")
+    content = page_hero(crumbs(("about", "About"), (None, "Partners")), "Partners & laboratories", "The right lab and the right inspector, first time.",
+                        "An inspection is only as good as the sample, the lab and the person on site. Our network covers all three.", image="hero-lab")
     content += '<section><div class="container"><div class="features">%s</div></div></section>' % feats + cta_band()
-    page("partners", "Certification partners", "Our network of labs, certification bodies and partners.", content, active="partners")
+    page("partners", "Partners & laboratories", "Our network of laboratories, inspectors and partner bodies.", content, active="partners")
 
 
 def build_recognition():
-    items = [("Accreditation", "Add your accreditations here"), ("Membership", "Industry association memberships"),
-             ("Award", "Awards and industry recognition"), ("Approval", "Approvals and empanelments")]
+    items = [("Accreditation", "Add your ISO/IEC 17020 or other accreditations here"), ("Approvals", "Government and programme approvals or recognitions"),
+             ("Membership", "Trade and industry association memberships"), ("Empanelment", "Bank, insurer and PSU empanelments")]
     v = "".join('<div class="value reveal"><div class="k">%02d</div><h3>%s</h3><p>%s</p></div>' % (i + 1, e(t), e(d)) for i, (t, d) in enumerate(items))
     content = page_hero(crumbs(("about", "About"), (None, "Recognition")), "Recognition", "Credentials that back our work.",
-                        "Our accreditations, memberships and the recognition our team has earned along the way.", image="cat-accreditation")
+                        "Our accreditations, approvals, memberships and empanelments.", image="cat-accreditation")
     content += '<section><div class="container"><div class="values" style="grid-template-columns:repeat(2,1fr)">%s</div></div></section>' % v + cta_band()
-    page("recognition", "Recognition", "Accreditations, memberships and awards.", content, active="recognition")
+    page("recognition", "Recognition", "Accreditations, approvals and memberships.", content, active="recognition")
 
 
 def build_offices():
-    content = page_hero(crumbs(("about", "About"), (None, "Offices")), "Offices", "Local presence, global reach.",
-                        "Headquartered in Mumbai, with partner offices and representatives in our key export markets.", image="cat-msys")
+    content = page_hero(crumbs(("about", "About"), (None, "Offices")), "Offices", "Close to the ports and plants.",
+                        "Headquartered in Mumbai, with inspectors at India's main ports and industrial clusters.", image="export-port")
     offices = [("Head office", "Mumbai, India", BRAND["address"]), ("Registered office", "Mumbai, India", BRAND["reg_address"]),
-               ("Partner office", "Dubai, UAE", "Address to be added"), ("Partner office", "London, UK", "Address to be added")]
+               ("Field office", "Location to be added", "Address to be added"), ("Field office", "Location to be added", "Address to be added")]
     cards = "".join('<div class="value reveal"><span class="eyebrow">%s</span><h3>%s</h3><p>%s</p></div>' % (e(t), e(c), e(a)) for t, c, a in offices)
     content += '<section><div class="container"><div class="values" style="grid-template-columns:repeat(2,1fr)">%s</div></div></section>' % cards + cta_band()
     page("offices", "Offices", "Where to find us.", content, active="offices")
 
 
 def build_contact():
-    content = page_hero(crumbs((None, "Contact")), "Contact", "Let's talk about what you need certified.",
-                        "Send us a few details and a specialist will reply within one business day with the approvals you need, a timeline and a fixed quote.", image="hero-inspect")
+    content = page_hero(crumbs((None, "Contact")), "Contact", "Book an inspection.",
+                        "Tell us what needs inspecting, where and when. We'll confirm the scope, inspector and a fixed fee the same business day.", image="hero-inspect")
     content += """<section><div class="container contact-grid">
   <div>
     <dl class="contact-list">
@@ -744,11 +696,11 @@ def build_contact():
       <div><dt>Hours</dt><dd>{hr}</dd></div>
     </dl>
   </div>
-  <div class="card quote-card"><h3>Send an enquiry</h3><p>The more you tell us, the more precise our first reply will be.</p>{form}</div>
+  <div class="card quote-card"><h3>Send an enquiry</h3><p>The more you tell us, the faster we can confirm the inspection.</p>{form}</div>
 </div></section>""".format(t1=BRAND["phone"].replace(" ", ""), p1=BRAND["phone"], t2=BRAND["phone2"].replace(" ", ""), p2=BRAND["phone2"],
                            em=BRAND["email"], se=BRAND["sales_email"], wa=BRAND["whatsapp"], ad=e(BRAND["address"]),
                            ra=e(BRAND["reg_address"]), hr=e(BRAND["hours"]), form=enquiry_form())
-    page("contact", "Contact us", "Get a free certification assessment and fixed quote.", content)
+    page("contact", "Contact us", "Book an inspection and get a fixed quote.", content)
 
 
 def build_legal():
@@ -757,12 +709,12 @@ def build_legal():
                ("h2", "How we use it"), ("p", "We use your information only to respond to your enquiry, provide our services and send updates you have asked for."),
                ("h2", "Your rights"), ("p", "You may ask us to access, correct or delete your personal data at any time by writing to %s." % BRAND["email"])]
     terms = [("p", "By using this website you agree to these terms."),
-             ("h2", "Information only"), ("p", "Content on this site is general guidance and not legal advice. Regulatory requirements change; always confirm requirements for your specific product."),
-             ("h2", "Our role"), ("p", "%s is a consulting and facilitation firm. Certificates, licences and registrations are issued by the relevant regulator or accredited body." % BRAND["name"]),
+             ("h2", "Information only"), ("p", "Content on this site is general guidance, not legal or technical advice. Regulatory requirements change; always confirm requirements for your specific goods and destination."),
+             ("h2", "Scope of inspection"), ("p", "Inspection findings reflect the condition of goods, assets or premises at the time and place of inspection, and only the items and samples examined."),
              ("h2", "Contact"), ("p", "Questions about these terms can be sent to %s." % BRAND["email"])]
     for slug, title, body in [("privacy", "Privacy policy", privacy), ("terms", "Terms of use", terms)]:
         html = "".join("<%s>%s</%s>" % (t, e(x), t) for t, x in body)
-        content = page_hero(crumbs((None, title)), "Legal", title, "Last updated November 2026.") + '<div class="article-body"><div class="container"><div class="prose">%s</div></div></div>' % html
+        content = page_hero(crumbs((None, title)), "Legal", title, "Last updated December 2026.") + '<div class="article-body"><div class="container"><div class="prose">%s</div></div></div>' % html
         page(slug, title, title, content)
 
 
@@ -787,7 +739,6 @@ def main():
         build_category(c)
     for s in SERVICES:
         build_service(s)
-    build_countries()
     build_insights()
     build_contact()
     build_legal()

@@ -4,7 +4,7 @@
 BRAND = {
     "name": "Vakane Engineering",
     "legal": "Vakane Engineering",
-    "tagline": "Certification, without the guesswork.",
+    "tagline": "Independent inspection, verification and assessment.",
     "phone": "+91 90000 00000",
     "phone2": "+91 90000 00001",
     "email": "hello@vakane.example",
@@ -17,653 +17,408 @@ BRAND = {
 }
 
 # --------------------------------------------------------------------------
-# Service categories (the nine pillars)
+# Practices (service groups)
 # --------------------------------------------------------------------------
 CATEGORIES = [
     {
-        "slug": "management-system-certification", "kind": "msys", "num": "01",
-        "name": "Management System Certification",
-        "short": "ISO standards that prove your processes are consistent, safe and auditable.",
-        "intro": "A certified management system tells customers, regulators and tender committees that the way you run your business is documented, measured and independently verified. We take you from gap analysis to certificate, and keep you audit-ready every year after.",
+        "slug": "trade-inspection", "kind": "trade", "num": "01", "img": "export-port",
+        "name": "Trade & Shipment Inspection",
+        "short": "Quality, quantity and loading checks before cargo leaves the port — plus country-specific import programmes.",
+        "intro": "A shipment is easiest to fix before it sails. Our inspectors verify what is being shipped, how much of it, how it is packed and how it is loaded, and we sample bulk commodities such as coal and ores for laboratory analysis. Where the destination country runs a mandatory pre-shipment or conformity programme, we guide the consignment through it.",
     },
     {
-        "slug": "industry-specific-certification", "kind": "industry", "num": "02",
-        "name": "Industry-Specific Certification",
-        "short": "Sector schemes for food, automotive, aerospace, textiles, pharma and more.",
-        "intro": "Some markets ask for more than a generic ISO certificate. Food retailers want GFSI-benchmarked schemes, carmakers want IATF 16949, export buyers want Halal or organic proof. We match you to the scheme your buyers actually recognise.",
+        "slug": "engineering-inspection", "kind": "engineering", "num": "02", "img": "infra-site",
+        "name": "Engineering & Infrastructure",
+        "short": "Structural integrity, utility networks and plant performance — checked independently on site.",
+        "intro": "Owners, lenders and contractors need an impartial view of what has actually been built and how well it performs. We combine site inspection, non-destructive testing, scanning and drone survey with laboratory work to report on structures, water systems and industrial plants.",
     },
     {
-        "slug": "product-certification", "kind": "product", "num": "03",
-        "name": "Product Certification",
-        "short": "Marks and approvals that let your product be sold legally — in India and abroad.",
-        "intro": "Whether you manufacture in India or import into it, most regulated products need a mark before they reach a shelf. We identify the right standard, manage lab testing, prepare the technical file and deal with the regulator until the licence is in your hands.",
+        "slug": "valuation-assessment", "kind": "valuation", "num": "03", "img": "ind-machinery",
+        "name": "Valuation & Chartered Engineer",
+        "short": "Independent valuation of plant, machinery and goods, and Chartered Engineer certificates for used equipment.",
+        "intro": "Customs officers, banks, insurers and courts all need a defensible number. Our engineers inspect the asset, establish its condition and remaining life, and report a value using recognised valuation principles — including the Chartered Engineer certificate required when used machinery is imported into India.",
     },
     {
-        "slug": "customer-compliance-audit", "kind": "audit", "num": "04",
-        "name": "Customer Compliance Audits",
-        "short": "Social, ethical and security audits demanded by global brands and retailers.",
-        "intro": "Global buyers audit their supply chain for labour practices, safety and security before they place orders. We prepare your site, close the gaps in advance and stay with you through the audit day so findings are minimal and corrective actions are quick.",
+        "slug": "conformity-assessment", "kind": "conformity", "num": "04", "img": "cat-inspection",
+        "name": "Conformity & Product Marking",
+        "short": "Evidence that products meet the standards — for customs, regulators and buyers in the EU and the Gulf.",
+        "intro": "Before a regulated product can cross a border, someone has to show that it meets the applicable standards. We test, review and inspect products against international and national codes, and support CE marking for Europe and SASO / GSO schemes for the Gulf.",
     },
     {
-        "slug": "business-process-training", "kind": "training", "num": "05",
-        "name": "Business Process & Training",
-        "short": "Auditor courses, lean tools and process improvement your team can use on Monday.",
-        "intro": "Certificates fade if the team behind them doesn't understand the system. Our practical courses build internal capability — from lead auditor qualifications to shop-floor improvement methods — delivered online, in-house or as open public batches.",
-    },
-    {
-        "slug": "accreditation", "kind": "accreditation", "num": "06",
-        "name": "Accreditation Support",
-        "short": "NABL, NABH and ISO/IEC 17000-series readiness for labs, hospitals and certifiers.",
-        "intro": "Accreditation is the certification of the certifiers — and it is demanding. We help testing labs, calibration labs, hospitals, inspection bodies and certification bodies build systems that satisfy assessors the first time.",
-    },
-    {
-        "slug": "inspection-services", "kind": "inspection", "num": "07",
-        "name": "Inspection Services",
-        "short": "Independent eyes on your goods, factories and shipments — before money changes hands.",
-        "intro": "An inspection report is cheap insurance. Our inspectors check quality, quantity, packing and loading against your specification, and send a photo-rich report the same day, so you can release payment or hold a shipment with confidence.",
-    },
-    {
-        "slug": "compliance-reports", "kind": "report", "num": "08",
-        "name": "Compliance & ESG Reports",
-        "short": "Sustainability, carbon and regulatory disclosures that stand up to scrutiny.",
-        "intro": "Investors, lenders and large customers increasingly ask for evidence: emissions data, ESG ratings, BRSR disclosures, CBAM declarations. We collect the data, calculate it properly and present it in the format the requester expects.",
-    },
-    {
-        "slug": "information-security", "kind": "security", "num": "09",
-        "name": "Information & Cyber Security",
-        "short": "ISO 27001, SOC 2, VAPT and privacy compliance for data-driven businesses.",
-        "intro": "Enterprise customers won't share data with a vendor they can't trust. We help technology companies, BPOs and fintechs prove security maturity — through certification, technical testing, privacy assessments and an outsourced data protection officer.",
+        "slug": "food-agri-inspection", "kind": "food", "num": "05", "img": "ind-food",
+        "name": "Food & Agri Inspection",
+        "short": "FSSAI audits, hygiene ratings, food-safety training and grain & feed superintendence.",
+        "intro": "Food businesses are judged on what an auditor sees on the day. We audit kitchens, plants, campuses and warehouses against Indian food-safety law and buyer requirements, train the people who keep standards up, and supervise grain and feed cargoes for traders.",
     },
 ]
 
 # --------------------------------------------------------------------------
-# Individual services.  kind -> which template sections are used.
-# fields: slug, name, full (expanded name), cat (category slug), kind,
-#         blurb (1–2 sentences), who (who needs it), region (optional),
-#         validity, timeline (optional)
+# Individual services.
+# fields: slug, name, full, cat, kind, blurb, who, region, timeline, tags, img,
+#         points (what the service covers — shown on the service page)
 # --------------------------------------------------------------------------
 S = []
 
-def add(cat, kind, slug, name, full, blurb, who="", region="", validity="", timeline="", tags=None):
-    S.append(dict(cat=cat, kind=kind, slug=slug, name=name, full=full, blurb=blurb, who=who,
-                  region=region, validity=validity, timeline=timeline, tags=tags or []))
 
-# ---- Management systems -----------------------------------------------------
-M = "management-system-certification"
-add(M, "msys", "iso-9001", "ISO 9001", "Quality Management System",
-    "The world's most widely used business standard. It proves you deliver consistent quality, listen to customers and fix problems at their root.",
-    "Any organisation of any size — manufacturers, service providers, traders and public bodies.", validity="3 years, with annual surveillance audits", timeline="4 – 8 weeks")
-add(M, "msys", "iso-14001", "ISO 14001", "Environmental Management System",
-    "A framework for controlling your environmental footprint — waste, emissions, resource use — and staying ahead of environmental law.",
-    "Manufacturers, construction firms, logistics operators and anyone bidding for green-conscious customers.", validity="3 years, with annual surveillance audits", timeline="6 – 10 weeks")
-add(M, "msys", "iso-45001", "ISO 45001", "Occupational Health & Safety",
-    "Shows that you identify workplace hazards systematically and protect the people who work for you.",
-    "Factories, construction sites, warehouses, mines and contractors on large projects.", validity="3 years, with annual surveillance audits", timeline="6 – 10 weeks")
-add(M, "msys", "iso-22000", "ISO 22000", "Food Safety Management System",
-    "Combines HACCP principles with a management system to control food safety hazards across the supply chain.",
-    "Food processors, packaging makers, caterers, cold-chain and storage providers.", validity="3 years, with annual surveillance audits", timeline="6 – 10 weeks")
-add(M, "msys", "iso-27001", "ISO/IEC 27001", "Information Security Management System",
-    "The benchmark for protecting confidential data. It covers people, process and technology controls, not just IT.",
-    "IT and SaaS companies, BPOs, fintechs, healthcare providers and data processors.", validity="3 years, with annual surveillance audits", timeline="8 – 12 weeks")
-add(M, "msys", "iso-13485", "ISO 13485", "Medical Devices Quality Management",
-    "The quality standard regulators expect from medical device makers, with strict design control and traceability.",
-    "Medical device manufacturers, component suppliers, sterilisers and distributors.", validity="3 years, with annual surveillance audits", timeline="8 – 12 weeks")
-add(M, "msys", "iso-50001", "ISO 50001", "Energy Management System",
-    "A structured way to measure energy use, set targets and cut power and fuel bills year on year.",
-    "Energy-intensive industries, commercial buildings and designated consumers.", validity="3 years, with annual surveillance audits", timeline="6 – 10 weeks")
-add(M, "msys", "iso-22301", "ISO 22301", "Business Continuity Management",
-    "Proves you can keep critical operations running through disruption — outages, disasters or supplier failure.",
-    "Banks, data centres, outsourcing firms and critical suppliers.", validity="3 years, with annual surveillance audits", timeline="8 – 12 weeks")
-add(M, "msys", "iso-20000", "ISO/IEC 20000-1", "IT Service Management",
-    "Demonstrates disciplined delivery of IT services, from incident handling to change and capacity management.",
-    "Managed service providers, IT help desks and internal IT departments.", validity="3 years, with annual surveillance audits", timeline="8 – 12 weeks")
-add(M, "msys", "iso-37001", "ISO 37001", "Anti-Bribery Management System",
-    "Shows that you have controls in place to prevent, detect and respond to bribery.",
-    "Companies working with government, infrastructure contractors and exporters.", validity="3 years, with annual surveillance audits", timeline="6 – 10 weeks")
-add(M, "msys", "iso-41001", "ISO 41001", "Facility Management System",
-    "A standard for running buildings and workplaces efficiently, safely and sustainably.",
-    "Facility management companies, real-estate operators and campuses.", validity="3 years, with annual surveillance audits", timeline="6 – 10 weeks")
-add(M, "msys", "iso-21001", "ISO 21001", "Educational Organisations Management",
-    "Helps schools, colleges and training providers show that learners get what they were promised.",
-    "Schools, universities, coaching institutes and corporate academies.", validity="3 years, with annual surveillance audits", timeline="6 – 10 weeks")
-add(M, "msys", "iso-42001", "ISO/IEC 42001", "AI Management System",
-    "The first certifiable standard for responsible artificial intelligence — governance, risk and transparency for AI systems.",
-    "Companies building or deploying AI products and models.", validity="3 years, with annual surveillance audits", timeline="8 – 14 weeks")
+def add(cat, slug, name, full, blurb, who, region="", timeline="", tags=None, img=None, points=None):
+    kind = next(c["kind"] for c in CATEGORIES if c["slug"] == cat)
+    S.append(dict(cat=cat, kind=kind, slug=slug, name=name, full=full, blurb=blurb, who=who, region=region,
+                  timeline=timeline, validity="", tags=tags or [], img=img, points=points or []))
 
-# ---- Industry specific ------------------------------------------------------
-I = "industry-specific-certification"
-add(I, "industry", "haccp", "HACCP", "Hazard Analysis & Critical Control Points",
-    "A preventive food-safety system that pinpoints where hazards can enter your process and how you control them.",
-    "Restaurants, food processors, dairies, bakeries and caterers.", validity="3 years", timeline="3 – 6 weeks")
-add(I, "industry", "fssc-22000", "FSSC 22000", "Food Safety System Certification",
-    "A GFSI-recognised scheme built on ISO 22000 — the one most global food brands ask their suppliers for.",
-    "Food and beverage manufacturers supplying multinational brands and retailers.", validity="3 years", timeline="8 – 12 weeks")
-add(I, "industry", "brcgs", "BRCGS", "Brand Reputation Compliance Global Standards",
-    "A demanding retailer-led standard for food, packaging and storage, required by most UK and EU supermarkets.",
-    "Exporters to UK and European retail chains.", validity="6 – 12 months, graded", timeline="10 – 14 weeks")
-add(I, "industry", "gmp", "GMP", "Good Manufacturing Practice",
-    "Confirms that products are made and controlled consistently to quality standards appropriate to their use.",
-    "Pharma, nutraceutical, cosmetic and food supplement manufacturers.", validity="1 – 3 years", timeline="6 – 10 weeks")
-add(I, "industry", "who-gmp", "WHO-GMP", "World Health Organization GMP",
-    "GMP aligned to WHO guidelines — often a prerequisite for exporting medicines to emerging markets.",
-    "Pharmaceutical manufacturers exporting to Africa, Asia and Latin America.", validity="Typically 3 years", timeline="3 – 6 months")
-add(I, "industry", "halal", "Halal", "Halal Certification",
-    "Verifies that ingredients, processing and handling meet Islamic dietary requirements.",
-    "Food, cosmetic and pharma exporters to the Middle East and South-East Asia.", validity="1 – 2 years", timeline="3 – 6 weeks")
-add(I, "industry", "kosher", "Kosher", "Kosher Certification",
-    "Certifies that products comply with Jewish dietary law, a powerful signal in US and European retail.",
-    "Food ingredient, spice and additive exporters.", validity="1 year", timeline="4 – 8 weeks")
-add(I, "industry", "iatf-16949", "IATF 16949", "Automotive Quality Management",
-    "The automotive industry's quality standard, mandatory for most tier-one and tier-two suppliers to carmakers.",
-    "Auto component manufacturers and their suppliers.", validity="3 years", timeline="4 – 6 months")
-add(I, "industry", "as9100", "AS9100", "Aerospace Quality Management",
-    "ISO 9001 extended with aviation, space and defence requirements for safety, configuration and risk.",
-    "Aerospace and defence component makers and service providers.", validity="3 years", timeline="4 – 6 months")
-add(I, "industry", "gots", "GOTS", "Global Organic Textile Standard",
-    "Tracks organic fibre from field to finished garment, including environmental and social criteria.",
-    "Spinners, weavers, garment exporters and home-textile brands.", validity="1 year", timeline="6 – 10 weeks")
-add(I, "industry", "oeko-tex", "OEKO-TEX", "OEKO-TEX Standard 100",
-    "Confirms textiles have been tested for harmful substances and are safe for human use.",
-    "Textile and apparel manufacturers, especially for babywear and intimates.", validity="1 year", timeline="4 – 6 weeks")
-add(I, "industry", "fsc", "FSC", "Forest Stewardship Council Chain of Custody",
-    "Proves wood, paper and packaging come from responsibly managed forests.",
-    "Paper, packaging, furniture and printing companies.", validity="5 years, with annual audits", timeline="6 – 10 weeks")
-add(I, "industry", "organic", "NPOP / NOP Organic", "Organic Production Certification",
-    "Certifies organic farming and processing for the Indian (NPOP), US (NOP) and EU markets.",
-    "Farmers, producer groups, processors and organic exporters.", validity="1 year", timeline="2 – 4 months")
-add(I, "industry", "globalgap", "GLOBALG.A.P.", "Good Agricultural Practice",
-    "A farm-level standard for safe, sustainable produce that most European retailers require.",
-    "Fruit, vegetable and aquaculture growers and exporters.", validity="1 year", timeline="6 – 10 weeks")
-add(I, "industry", "grs", "GRS", "Global Recycled Standard",
-    "Verifies recycled content and responsible production across the textile and plastics supply chain.",
-    "Recycled polyester, cotton and plastic product manufacturers.", validity="1 year", timeline="6 – 10 weeks")
 
-# ---- Product certification ---------------------------------------------------
-P = "product-certification"
-def prod(kind, slug, name, full, blurb, who="", region="", validity="", timeline="", tags=None):
-    add(P, kind, slug, name, full, blurb, who, region, validity, timeline, tags)
+# ---- 01 Trade & shipment -----------------------------------------------------
+T = "trade-inspection"
+add(T, "pre-shipment-inspection", "Pre-Shipment Inspection", "PSI for exports and imports",
+    "An on-the-spot check of goods before they are shipped — quality, quantity, value and tariff classification — so that buyer, seller and customs all start from the same facts.",
+    "Exporters, importers, banks financing trade, and buyers sourcing bulk or high-value cargo.",
+    "Worldwide", "Report in 24 – 48 h", ["Shipping", "Bulk"], "export-port",
+    ["Identity, quality and quantity of the goods against the contract",
+     "Price and value checks against comparable trade data",
+     "HS code and tariff classification review",
+     "Packing, marking and labelling checks",
+     "Supervision of stuffing, loading and container sealing",
+     "Clean Report of Findings, or a discrepancy report when goods do not match"])
+add(T, "psi-india-metal-scrap", "PSI for Metal Scrap into India", "Pre-shipment inspection for restricted imports",
+    "Metal scrap and certain other restricted goods can only enter India with a pre-shipment inspection certificate. The inspection confirms the cargo is free of radioactive material, explosives, arms and hazardous or municipal waste.",
+    "Overseas shippers and Indian importers of ferrous and non-ferrous scrap, shredded scrap and similar restricted goods.",
+    "India", "Certificate per shipment", ["Scrap", "India", "Shipping"], "scrap-metal",
+    ["Radiation survey of every container or lot",
+     "Visual check for arms, ammunition, shells and explosive items",
+     "Screening for municipal, medical and hazardous waste",
+     "Verification of type, grade and weight against the shipping documents",
+     "Photographic record of loading and sealing",
+     "Inspection certificate prepared to the format Indian Customs expects"])
+add(T, "egypt-coc", "Egypt Certificate of Conformity", "Conformity verification for regulated goods to Egypt",
+    "Many consumer and industrial goods need proof of conformity with Egyptian standards before they are released at an Egyptian port. We inspect, test and document shipments so the certificate is ready when the cargo arrives.",
+    "Exporters of food, cosmetics, textiles, electrical goods, building materials and other regulated products to Egypt.",
+    "Egypt", "5 – 10 working days", ["Egypt", "Shipping"], "export-port",
+    ["Confirming whether the product is on the regulated list (by HS code)",
+     "Review of test reports against Egyptian mandatory standards",
+     "Sampling and testing where existing reports fall short",
+     "Physical inspection of the consignment and its labelling",
+     "Issue of the conformity documentation for customs release"])
+add(T, "malaysia-scrap-inspection", "Malaysia Scrap & Waste Paper Inspection", "Pre-shipment inspection for imports into Malaysia",
+    "Malaysia requires an approved pre-shipment inspection for scrap metal and recovered paper. The inspection checks that the material is clean, correctly graded and free of contamination before it is loaded.",
+    "Exporters of ferrous, copper and aluminium scrap and recovered paper to Malaysian buyers.",
+    "Malaysia", "Certificate per shipment", ["Scrap", "Malaysia", "Shipping"], "scrap-metal",
+    ["Contamination and prohibited-material check",
+     "Radiation screening of the cargo",
+     "Grade and description matched to the declared tariff code",
+     "Moisture and impurity observations for recovered paper",
+     "Loading supervision and seal verification",
+     "Inspection certificate for the Malaysian importer"])
+add(T, "coal-coke-inspection", "Coal & Coke Sampling and Analysis", "Bulk commodity sampling, weighing and testing",
+    "In coal, the sample decides the price. We draw representative samples at the rake, truck, conveyor or vessel, prepare them correctly and send them for analysis, so buyer and seller can settle on numbers both trust.",
+    "Power plants, steel and cement producers, coal traders, mines and public-sector buyers.",
+    "India & ports", "Round-the-clock sampling", ["Bulk", "Power"], "coal",
+    ["Sampling at loading and unloading points, around the clock",
+     "Sample preparation and secure chain of custody",
+     "Proximate and ultimate analysis, gross calorific value",
+     "Sulphur, ash chemistry and ash fusion temperature",
+     "Trace elements such as mercury, chlorine and lead",
+     "Draft survey and weighment supervision"])
 
-# India
-prod("india", "bis-certification", "BIS Certification", "Bureau of Indian Standards",
-     "India's national standards body runs several certification schemes. Many electronics, appliances and industrial goods cannot be made, imported or sold without a BIS licence.",
-     "Indian manufacturers and foreign manufacturers exporting notified products to India.", "India", "2 years, renewable", "6 – 10 weeks", ["India", "Electronics"])
-prod("india", "isi-mark", "ISI Mark", "ISI Mark under BIS Product Certification",
-     "The familiar ISI mark is granted under BIS Scheme-I after factory inspection and testing. It is compulsory for products covered by Quality Control Orders.",
-     "Manufacturers of cement, steel, cables, appliances, helmets, packaged water, toys and other QCO products.", "India", "1 – 2 years, renewable", "10 – 16 weeks", ["India"])
-prod("india", "bis-crs", "BIS CRS Registration", "Compulsory Registration Scheme",
-     "A test-and-register scheme for electronics and IT products. Samples are tested at a BIS-recognised lab and the product is registered online — no factory inspection.",
-     "Brands, manufacturers and importers of mobiles, laptops, chargers, LED products, batteries and similar goods.", "India", "2 years, renewable", "4 – 8 weeks", ["India", "Electronics"])
-prod("india", "bis-fmcs", "BIS FMCS", "Foreign Manufacturers Certification Scheme",
-     "The route for overseas factories to obtain the ISI mark. It involves an Indian representative, factory audit abroad and sample testing in India.",
-     "Overseas manufacturers of products under Indian Quality Control Orders.", "India", "1 – 2 years", "4 – 6 months", ["India"])
-prod("india", "bis-scheme-x", "BIS Scheme-X", "Scheme X for Machinery & Equipment",
-     "A conformity scheme introduced for machinery and electrical equipment safety. It relies on a declaration of conformity backed by testing and audit.",
-     "Manufacturers and importers of machinery and electrical equipment covered by the Machinery Safety order.", "India", "Varies by product", "8 – 14 weeks", ["India", "Machinery"])
-prod("india", "bis-eco-mark", "ECO Mark", "BIS Eco Mark Scheme",
-     "A voluntary label for products that meet both ISI quality requirements and additional environmental criteria.",
-     "Manufacturers of paper, plastics, paints, detergents and consumer goods wanting an environmental claim.", "India", "Linked to ISI licence", "10 – 16 weeks", ["India", "Sustainability"])
-prod("india", "tec-certification", "TEC Certification", "Telecommunication Engineering Centre — MTCTE",
-     "Mandatory testing and certification of telecom equipment before it can be sold or connected to networks in India.",
-     "Makers and importers of routers, switches, IoT modules, smart meters and telecom equipment.", "India", "Valid while design unchanged", "6 – 12 weeks", ["India", "Telecom"])
-prod("india", "wpc-eta", "WPC ETA Approval", "Equipment Type Approval — Wireless Planning & Coordination",
-     "Required for any product using Wi-Fi, Bluetooth or other radio frequencies before import or sale in India.",
-     "Importers and brands of wireless and Bluetooth devices.", "India", "Valid while design unchanged", "2 – 4 weeks", ["India", "Electronics"])
-prod("india", "ais-certification", "AIS Certification", "Automotive Industry Standards",
-     "Type approval and conformity of production for vehicles and automotive components under Indian motor vehicle rules.",
-     "Vehicle makers, EV makers and automotive component manufacturers.", "India", "Varies", "8 – 16 weeks", ["India", "Automotive"])
-prod("india", "ayush-premium-mark", "AYUSH Premium Mark", "AYUSH Premium Mark",
-     "A higher-tier voluntary mark for AYUSH products that meet enhanced quality and safety requirements, useful for export credibility.",
-     "Ayurvedic, Siddha, Unani and Homoeopathy product manufacturers.", "India", "3 years", "8 – 12 weeks", ["India", "Healthcare"])
-prod("india", "ayush-standard-mark", "AYUSH Standard Mark", "AYUSH Standard Mark",
-     "A voluntary mark confirming AYUSH products meet domestic regulatory quality requirements.",
-     "AYUSH manufacturers selling primarily in India.", "India", "3 years", "6 – 10 weeks", ["India", "Healthcare"])
-prod("india", "icmed-13485", "ICMED 13485", "Indian Certification for Medical Devices",
-     "A national certification scheme for medical device quality, combining ISO 13485 with product-specific requirements.",
-     "Indian medical device manufacturers.", "India", "3 years", "8 – 14 weeks", ["India", "Healthcare"])
-prod("india", "eat-right-campus", "Eat Right Campus", "FSSAI Eat Right Campus",
-     "An FSSAI initiative that recognises campuses — offices, colleges, hospitals — that serve safe, healthy food.",
-     "Corporate campuses, universities, hospitals and canteens.", "India", "2 years", "6 – 10 weeks", ["India", "Food"])
-prod("india", "epr-registration", "EPR Registration", "Extended Producer Responsibility — CPCB",
-     "Producers, importers and brand owners of plastic packaging, electronics, batteries and tyres must register for EPR and meet recycling targets.",
-     "Producers, importers and brand owners placing covered goods on the Indian market.", "India", "Annual compliance", "2 – 6 weeks", ["India", "Sustainability"])
-prod("india", "cdsco-registration", "CDSCO Registration", "Central Drugs Standard Control Organisation",
-     "Licences for manufacturing and importing medical devices, drugs and cosmetics in India, handled through the SUGAM portal.",
-     "Medical device, drug and cosmetic manufacturers and importers.", "India", "Varies by licence", "6 – 20 weeks", ["India", "Healthcare"])
+# ---- 02 Engineering & infrastructure -----------------------------------------
+E = "engineering-inspection"
+add(E, "infrastructure-inspection", "Infrastructure & Structural Integrity", "Third-party inspection of buildings and civil works",
+    "From a factory shed to a bridge, we assess what has been built against what was designed — using site inspection, material testing and non-destructive techniques — and tell you how sound it is.",
+    "Project owners, lenders' engineers, developers, EPC contractors, insurers and public authorities.",
+    "India", "Scope-based", ["Civil", "Structures"], "infra-site",
+    ["Design and drawing peer review",
+     "Soil, concrete and steel material testing",
+     "Non-destructive testing: rebound hammer, ultrasonic pulse velocity, cover meter",
+     "Core sampling and compressive strength checks",
+     "Thermal imaging, sub-surface scanning and laser measurement",
+     "Drone survey for roofs, towers and hard-to-reach structures",
+     "Foundation, electrical and acceptance audits; due-diligence reports"])
+add(E, "water-supply-inspection", "Water Supply & Wastewater Inspection", "Inspection of water infrastructure",
+    "Independent inspection of the assets that move and treat water — reservoirs, treatment plants, pumping stations and pipe networks — during construction and in operation.",
+    "Municipal bodies, water utilities, EPC contractors and funding agencies.",
+    "India", "Scope-based", ["Civil", "Utilities"], "water-plant",
+    ["Stage inspection of pipes, valves, pumps and fittings at the factory",
+     "Site inspection during laying, jointing and hydrostatic testing",
+     "Treatment plant and pumping station commissioning checks",
+     "Hydraulic and capacity review of networks",
+     "Environmental and discharge compliance checks",
+     "Progress and quality reports for funding agencies"])
+add(E, "plant-efficiency-study", "Technical Study & Plant Efficiency", "Performance and process review of industrial plants",
+    "A structured look at how a plant really runs — buying, weighing, sampling, processing and following procedures — to measure the gap between expected and actual performance and show where the losses are.",
+    "Thermal and captive power plants, dairies, pharma and process industries.",
+    "India", "2 – 6 weeks", ["Power", "Process"], "cat-report",
+    ["Review of procurement, weighment and sampling practice",
+     "Adherence to standard operating procedures",
+     "Energy and material balance of key processes",
+     "Equipment condition and utilisation",
+     "Quantified loss areas with recommended actions"])
 
-# Europe / UK
-prod("intl", "ce-marking", "CE Marking", "Conformité Européenne",
-     "The passport for selling in the European Economic Area. It declares that a product meets every applicable EU directive and regulation.",
-     "Exporters of machinery, electronics, toys, medical devices, PPE and construction products to Europe.", "European Union", "Valid while product and law unchanged", "4 – 12 weeks", ["Europe", "Electronics", "Machinery"])
-prod("intl", "ukca-marking", "UKCA Marking", "UK Conformity Assessed",
-     "Britain's post-Brexit conformity mark for goods placed on the market in England, Scotland and Wales.",
-     "Exporters selling regulated products into Great Britain.", "United Kingdom", "Valid while product and law unchanged", "4 – 10 weeks", ["UK"])
-prod("intl", "rohs", "RoHS", "Restriction of Hazardous Substances",
-     "Limits lead, mercury, cadmium and other hazardous substances in electrical and electronic equipment.",
-     "Electronics and electrical equipment exporters to the EU and other RoHS markets.", "European Union", "Ongoing compliance", "2 – 4 weeks", ["Europe", "Electronics", "Sustainability"])
-prod("reg", "reach", "REACH", "Registration, Evaluation, Authorisation & Restriction of Chemicals",
-     "The EU chemicals regulation. Substances above one tonne per year must be registered, and articles must disclose substances of very high concern.",
-     "Chemical exporters and manufacturers of articles sold in Europe.", "European Union", "Ongoing", "4 – 16 weeks", ["Europe", "Chemicals"])
-prod("intl", "ped", "PED", "Pressure Equipment Directive",
-     "CE conformity for boilers, vessels, piping and valves that operate above 0.5 bar.",
-     "Manufacturers of pressure vessels, valves, fittings and heat exchangers.", "European Union", "Varies by module", "6 – 14 weeks", ["Europe", "Machinery"])
-prod("intl", "atex", "ATEX", "Equipment for Explosive Atmospheres",
-     "Required for equipment and protective systems used in potentially explosive environments such as refineries and mines.",
-     "Makers of motors, pumps, lighting and instruments for hazardous areas.", "European Union", "Valid while design unchanged", "8 – 16 weeks", ["Europe", "Machinery"])
-prod("intl", "kitemark", "Kitemark", "BSI Kitemark",
-     "One of the UK's most trusted quality marks, showing a product is independently tested and continually monitored.",
-     "Manufacturers of safety, construction, electrical and consumer products for the UK market.", "United Kingdom", "Ongoing, with surveillance", "8 – 14 weeks", ["UK"])
-prod("intl", "wras", "WRAS", "Water Regulations Approval Scheme",
-     "Confirms that plumbing products and materials in contact with drinking water meet UK water regulations.",
-     "Makers of taps, valves, pipes, fittings and water heaters for the UK.", "United Kingdom", "5 years", "8 – 12 weeks", ["UK"])
-prod("intl", "basec", "BASEC", "British Approvals Service for Cables",
-     "A specialist cable certification recognised across the UK, Middle East and Africa.",
-     "Cable and wire manufacturers.", "United Kingdom", "Ongoing, with surveillance", "10 – 16 weeks", ["UK", "Electrical"])
-prod("intl", "vde", "VDE", "Verband der Elektrotechnik",
-     "A respected German mark for electrical safety, often requested by European distributors.",
-     "Manufacturers of cables, components, appliances and lighting.", "Germany", "Ongoing, with surveillance", "8 – 14 weeks", ["Europe", "Electrical"])
-prod("intl", "dinplus", "DINplus", "DIN CERTCO DINplus",
-     "A quality mark that goes beyond basic standards, common for wood pellets, pipes and construction products.",
-     "Manufacturers selling into German-speaking markets.", "Germany", "Ongoing, with surveillance", "8 – 12 weeks", ["Europe"])
-prod("intl", "enplus", "ENplus", "ENplus Wood Pellet Certification",
-     "The leading quality scheme for wood pellets, covering production, storage and delivery.",
-     "Pellet producers and traders.", "Europe", "Annual audits", "8 – 12 weeks", ["Europe", "Sustainability"])
-prod("intl", "epal", "EPAL", "European Pallet Association",
-     "Licensing for manufacturing and repairing EPAL Euro pallets to an exact specification.",
-     "Pallet manufacturers and repairers.", "Europe", "Ongoing, with inspections", "6 – 10 weeks", ["Europe"])
-prod("intl", "vds-approval", "VdS Approval", "VdS Schadenverhütung",
-     "A German approval for fire protection and security products, widely accepted by insurers.",
-     "Makers of fire alarms, sprinklers, extinguishing systems and security devices.", "Germany", "Ongoing, with surveillance", "10 – 20 weeks", ["Europe", "Fire & Safety"])
-prod("intl", "e-mark", "E-Mark", "UNECE Vehicle Type Approval",
-     "Type approval for vehicles and components under UNECE regulations, accepted across Europe and many other countries.",
-     "Automotive component and accessory manufacturers.", "Europe / UNECE", "Valid while design unchanged", "8 – 16 weeks", ["Europe", "Automotive"])
-prod("intl", "bre-global", "BRE Global", "BRE Global Certification",
-     "Third-party approval for fire, security and construction products, listed in the UK's Red Book.",
-     "Building, fire and security product manufacturers.", "United Kingdom", "Ongoing, with surveillance", "10 – 20 weeks", ["UK", "Fire & Safety"])
-prod("intl", "cares", "CARES", "Certification Authority for Reinforcing Steels",
-     "Product conformity certification for reinforcing steel and related products used in construction.",
-     "Steel mills, fabricators and rebar suppliers.", "United Kingdom", "Ongoing, with surveillance", "10 – 16 weeks", ["UK", "Construction"])
-prod("intl", "lwg", "Leather Working Group", "LWG Environmental Audit",
-     "An environmental audit and rating for leather tanneries, requested by most global footwear and fashion brands.",
-     "Tanneries and leather traders.", "Global", "Annual audit", "6 – 10 weeks", ["Global", "Sustainability"])
+# ---- 03 Valuation & Chartered Engineer ---------------------------------------
+V = "valuation-assessment"
+add(V, "valuation-appraisal", "Valuation & Appraisal", "Plant, machinery and goods valuation",
+    "An independent, engineer-led opinion of value for plant, machinery, inventory and traded goods — prepared on a recognised valuation basis and documented well enough to stand up to scrutiny.",
+    "Importers, banks and lenders, insurers, courts, arbitrators and companies in a transaction or dispute.",
+    "Worldwide", "1 – 3 weeks", ["Valuation", "Machinery"], "ind-machinery",
+    ["Physical verification and condition assessment",
+     "Valuation for customs, finance, insurance or dispute purposes",
+     "Basis aligned with recognised valuation and customs-value principles",
+     "Declared-value verification for traded goods",
+     "Report of findings suitable for customs and legal use"])
+add(V, "chartered-engineer-certificate", "Chartered Engineer Certificate", "CE certificate for used plant and machinery",
+    "When second-hand capital goods are imported into India, customs expects a certificate from a Chartered Engineer confirming the equipment's age, condition, residual life and value. We inspect the machine where it stands and issue the report.",
+    "Indian importers and overseas sellers of used machinery, production lines and capital goods.",
+    "India", "3 – 7 working days", ["Valuation", "Machinery", "India"], "about-cnc",
+    ["Year of manufacture and identification of the equipment",
+     "Physical and functional condition on site",
+     "Residual life assessment",
+     "Fair market value for duty assessment",
+     "Spares and accessories listing",
+     "Certificate and photographs in the format customs accepts"])
+add(V, "used-machinery-import-india", "Used Machinery Import to India", "Guidance and inspection for second-hand imports",
+    "Bringing used equipment into India involves age limits, residual-life thresholds and specific paperwork. We check eligibility before you buy, then inspect and certify the machine before it is shipped.",
+    "Manufacturers relocating lines to India, traders and buyers of refurbished equipment.",
+    "India", "Before purchase & before shipment", ["Machinery", "India", "Shipping"], "ind-machinery",
+    ["Eligibility check against current import policy",
+     "Pre-purchase inspection of the machine",
+     "Chartered Engineer certificate and valuation",
+     "Document checklist for the customs broker",
+     "Loading inspection and photographs"])
 
-# Americas
-prod("intl", "ul-certification", "UL Certification", "Underwriters Laboratories",
-     "The best-known safety mark in North America. Retailers, insurers and inspectors frequently insist on it.",
-     "Exporters of electrical products, components and appliances to the US and Canada.", "USA / Canada", "Ongoing, with factory follow-ups", "8 – 16 weeks", ["USA", "Electrical"])
-prod("intl", "etl-certification", "ETL Listing", "ETL Listed Mark",
-     "An alternative to UL that proves compliance with North American safety standards, issued by a recognised testing lab.",
-     "Electrical, HVAC and lighting manufacturers.", "USA / Canada", "Ongoing, with factory follow-ups", "6 – 12 weeks", ["USA", "Electrical"])
-prod("intl", "csa-certification", "CSA Certification", "Canadian Standards Association",
-     "The main safety mark for electrical and gas products sold in Canada, also accepted in the US.",
-     "Exporters of electrical, gas and plumbing products to Canada.", "Canada", "Ongoing, with factory follow-ups", "8 – 16 weeks", ["Canada", "Electrical"])
-prod("intl", "csa-w47-1", "CSA W47.1", "Welding Company Certification",
-     "Canadian certification for companies that perform fusion welding of steel structures.",
-     "Steel fabricators and welding contractors supplying Canadian projects.", "Canada", "Annual review", "8 – 12 weeks", ["Canada", "Construction"])
-prod("intl", "fcc-certification", "FCC Certification", "Federal Communications Commission",
-     "Required for electronic devices sold in the US to ensure they don't cause harmful radio interference.",
-     "Makers of wireless, IoT and electronic devices for the US.", "USA", "Valid while design unchanged", "3 – 6 weeks", ["USA", "Electronics"])
-prod("reg", "fda-food-registration", "US FDA Food Facility Registration", "FDA Food Facility Registration",
-     "Every facility that makes, packs or stores food for US consumption must register with the FDA and appoint a US agent.",
-     "Food, spice, beverage and supplement exporters to the US.", "USA", "Renew every 2 years", "1 – 2 weeks", ["USA", "Food"])
-prod("reg", "fda-device-registration", "US FDA Device Registration", "FDA Establishment Registration & Device Listing",
-     "Medical device establishments must register and list their devices with the FDA before export to the US.",
-     "Medical device manufacturers and exporters.", "USA", "Annual renewal", "1 – 3 weeks", ["USA", "Healthcare"])
-prod("reg", "fda-drug-registration", "US FDA Drug Registration", "FDA Drug Establishment Registration & NDC Listing",
-     "Drug establishments must register, list products and obtain National Drug Codes before shipping to the US.",
-     "Pharmaceutical, API and OTC drug manufacturers.", "USA", "Annual renewal", "2 – 4 weeks", ["USA", "Healthcare"])
-prod("reg", "fda-cosmetic-registration", "US FDA Cosmetic Registration", "Cosmetic Facility Registration & Product Listing",
-     "Under MoCRA, cosmetic facilities and products marketed in the US must be registered and listed with the FDA.",
-     "Cosmetic and personal care exporters to the US.", "USA", "Biennial renewal", "1 – 3 weeks", ["USA", "Healthcare"])
-prod("reg", "fda-510k", "US FDA 510(k)", "Premarket Notification",
-     "Demonstrates that a new medical device is substantially equivalent to a device already legally marketed in the US.",
-     "Makers of Class II (and some Class I) medical devices.", "USA", "One-time clearance", "4 – 9 months", ["USA", "Healthcare"])
-prod("reg", "canada-mdl", "Health Canada MDL", "Canadian Medical Device Licence",
-     "Class II–IV devices need a Medical Device Licence, supported by MDSAP certification, before sale in Canada.",
-     "Medical device manufacturers exporting to Canada.", "Canada", "Annual renewal", "3 – 6 months", ["Canada", "Healthcare"])
-prod("intl", "nom-certification", "NOM Certification", "Norma Oficial Mexicana",
-     "Mexico's mandatory technical standards for electrical, electronic, textile and consumer products.",
-     "Exporters of regulated goods to Mexico.", "Mexico", "1 year, renewable", "6 – 12 weeks", ["Mexico"])
-prod("intl", "nema", "NEMA", "National Electrical Manufacturers Association",
-     "NEMA ratings define enclosure protection and electrical product performance expected by North American buyers.",
-     "Makers of enclosures, motors, plugs and electrical equipment.", "USA", "Valid while design unchanged", "4 – 8 weeks", ["USA", "Electrical"])
-prod("intl", "certipur-us", "CertiPUR-US", "CertiPUR-US Foam Certification",
-     "Certifies that flexible polyurethane foam is made without certain harmful chemicals and meets emission limits.",
-     "Foam, mattress and furniture manufacturers exporting to the US.", "USA", "Annual", "6 – 10 weeks", ["USA"])
-prod("intl", "fm-approval", "FM Approvals", "FM Global Approval",
-     "Testing and certification for fire protection, electrical and building products, valued by insurers worldwide.",
-     "Fire protection, roofing and hazardous-location equipment makers.", "Global", "Ongoing, with audits", "3 – 9 months", ["USA", "Fire & Safety"])
-prod("intl", "sefa", "SEFA", "Scientific Equipment & Furniture Association",
-     "Performance standards for laboratory furniture, fume hoods and casework.",
-     "Lab furniture and fume hood manufacturers.", "Global", "Valid while design unchanged", "6 – 10 weeks", ["USA"])
-prod("intl", "esd-s20-20", "ANSI/ESD S20.20", "Electrostatic Discharge Control Programme",
-     "Certifies a facility's programme for protecting sensitive electronics from electrostatic damage.",
-     "Electronics manufacturers, EMS providers and handlers of sensitive components.", "Global", "3 years", "8 – 12 weeks", ["Electronics"])
+# ---- 04 Conformity & product marking -----------------------------------------
+C = "conformity-assessment"
+add(C, "product-conformity-assessment", "Conformity Assessment", "Inspection and testing against technical standards",
+    "We verify that machinery, electrical equipment and fabricated metal products meet the codes they were bought against — by witnessing tests, reviewing records and inspecting the product itself.",
+    "Buyers, importers and manufacturers who need certified evidence for customs, registration or acceptance.",
+    "Worldwide", "Scope-based", ["Machinery", "Electrical", "Metals"], "cat-inspection",
+    ["Machinery checked against API, IEC, IS, ASTM, ASME and AGMA requirements",
+     "Electrical and optical equipment checked against ISO, IEC and IS standards",
+     "Basic and fabricated metals checked against ASTM, ASME, API, IBR, BS and AWS codes",
+     "Witnessing of in-line and off-line tests",
+     "Review of mill certificates, test reports and inspection records",
+     "Certificate of conformity for customs or regulatory registration"])
+add(C, "ce-marking", "CE Marking Support", "Conformity for the European market",
+    "CE marking lets a product move freely across Europe. We identify the directives and standards that apply, review your technical file, arrange type testing and coordinate with a notified body when one is needed.",
+    "Manufacturers and exporters of machinery, electrical, construction and consumer products to the EU.",
+    "European Union", "4 – 12 weeks", ["Europe", "Machinery", "Electrical"], "ind-electronics",
+    ["Identification of applicable directives and harmonised standards",
+     "Technical file review and gap analysis",
+     "Initial type testing at accredited laboratories",
+     "Factory and production control review",
+     "Coordination with a notified body where required",
+     "Declaration of conformity and marking guidance"])
+add(C, "saso-gso-certification", "SASO & GSO Product Certification", "Conformity for Saudi Arabia and the Gulf",
+    "Products such as building materials, batteries and low-voltage electrical goods need certification against Saudi and Gulf technical regulations before they can be sold there. We manage the testing, document review and certificate process.",
+    "Exporters of construction products, batteries, electrical and electronic goods to Saudi Arabia and GCC states.",
+    "Saudi Arabia / GCC", "3 – 8 weeks", ["Gulf", "Electrical", "Construction"], "cat-product",
+    ["Identifying the technical regulation that covers the product",
+     "Testing at accredited laboratories",
+     "Technical documentation review",
+     "Factory audit where the scheme requires it",
+     "Product certificate and shipment certificate support"])
 
-# Asia, Middle East, Africa
-prod("intl", "ccc-certification", "CCC Mark", "China Compulsory Certificate",
-     "China's mandatory safety mark for listed products, from electronics to auto parts, before import or sale.",
-     "Exporters of listed products to mainland China.", "China", "5 years, with annual follow-ups", "3 – 6 months", ["China", "Electronics"])
-prod("intl", "kc-certification", "KC Mark", "Korea Certification",
-     "South Korea's integrated certification mark for electrical safety and electromagnetic compatibility.",
-     "Electronics and electrical exporters to South Korea.", "South Korea", "Valid while design unchanged", "6 – 12 weeks", ["Korea", "Electronics"])
-prod("intl", "g-mark", "G-Mark", "Gulf Conformity Mark",
-     "Required for low-voltage electrical products and toys sold across the GCC states.",
-     "Exporters of electrical appliances and toys to the Gulf.", "GCC", "Valid while design unchanged", "6 – 10 weeks", ["Middle East"])
-prod("intl", "saso-saber", "SASO / SABER", "Saudi Product Safety Programme",
-     "Saudi Arabia's online conformity system. Products need a Product Certificate and a Shipment Certificate before customs clearance.",
-     "Every exporter of regulated goods to Saudi Arabia.", "Saudi Arabia", "1 year (product), per shipment", "2 – 6 weeks", ["Middle East"])
-prod("reg", "sfda", "SFDA Approval", "Saudi Food & Drug Authority",
-     "Registration and listing of food, drugs, medical devices and cosmetics for the Saudi market.",
-     "Food, pharma, device and cosmetic exporters to Saudi Arabia.", "Saudi Arabia", "Varies by product", "4 – 16 weeks", ["Middle East", "Healthcare", "Food"])
-prod("intl", "eqm", "Emirates Quality Mark", "ECAS / EQM",
-     "The UAE's conformity scheme for regulated products, with a voluntary quality mark for higher assurance.",
-     "Exporters of regulated products to the UAE.", "UAE", "1 year", "4 – 8 weeks", ["Middle East"])
-prod("intl", "kucas", "KUCAS", "Kuwait Conformity Assurance Scheme",
-     "Kuwait's certificate of conformity programme for imported regulated products.",
-     "Exporters of regulated goods to Kuwait.", "Kuwait", "Per shipment / 1 year", "2 – 4 weeks", ["Middle East"])
-prod("intl", "soncap", "SONCAP", "Standards Organisation of Nigeria Conformity Assessment",
-     "Nigeria's pre-export conformity programme. Regulated goods need a product certificate and a SONCAP certificate per shipment.",
-     "Exporters of regulated goods to Nigeria.", "Nigeria", "Per shipment / 1 year", "2 – 4 weeks", ["Africa"])
-prod("intl", "eac-certification", "EAC Certification", "Eurasian Conformity (TR CU / GOST R)",
-     "The single conformity mark for the Eurasian Economic Union — Russia, Kazakhstan, Belarus, Armenia and Kyrgyzstan.",
-     "Exporters of machinery, electronics, food and consumer goods to the EAEU.", "Eurasian Union", "1 – 5 years", "4 – 10 weeks", ["Russia"])
-prod("reg", "kkdik", "KKDIK", "Turkey Chemical Registration",
-     "Turkey's REACH-like chemicals regulation requiring registration of substances imported or produced above one tonne per year.",
-     "Chemical exporters to Turkey.", "Turkey", "Ongoing", "8 – 20 weeks", ["Chemicals"])
-prod("intl", "who-pqs", "WHO PQS", "WHO Performance, Quality & Safety",
-     "Prequalification of immunisation equipment — cold-chain fridges, cool boxes, syringes — for UN procurement.",
-     "Makers of vaccine cold-chain and injection equipment.", "Global", "Varies", "6 – 12 months", ["Healthcare", "Global"])
-prod("intl", "fairtrade", "Fairtrade", "Fairtrade Certification",
-     "Assures buyers that producers received fair prices and work under decent conditions.",
-     "Producer organisations and traders of coffee, tea, cocoa, cotton, spices and more.", "Global", "3 years, with audits", "3 – 6 months", ["Global", "Sustainability"])
-prod("intl", "proterra", "ProTerra", "ProTerra Non-GMO Standard",
-     "Certifies non-GMO and sustainably produced feed and food ingredients across the supply chain.",
-     "Soy, grain and feed producers and processors.", "Global", "1 year", "6 – 10 weeks", ["Global", "Food"])
-
-# ---- Customer compliance audits ------------------------------------------------
-A = "customer-compliance-audit"
-add(A, "audit", "smeta-audit", "SMETA", "Sedex Members Ethical Trade Audit",
-    "The most widely shared ethical audit format, covering labour, health and safety, environment and business ethics.",
-    "Suppliers to UK and European retailers and brands.")
-add(A, "audit", "amfori-bsci", "amfori BSCI", "Business Social Compliance Initiative",
-    "A social audit system used by hundreds of European importers to assess factory working conditions.",
-    "Garment, toy, footwear and home-goods suppliers.")
-add(A, "audit", "slcp", "SLCP", "Social & Labor Convergence Program",
-    "A converged assessment that replaces multiple brand audits with one verified data set.",
-    "Apparel and footwear factories.")
-add(A, "audit", "wca-audit", "WCA", "Workplace Conditions Assessment",
-    "An audit of labour, health and safety, environment and management systems used by many US buyers.",
-    "Suppliers to US retailers and importers.")
-add(A, "audit", "sa8000", "SA8000", "Social Accountability Standard",
-    "A certifiable standard for decent work, based on ILO conventions and human rights norms.",
-    "Manufacturers seeking a recognised social certification.")
-add(A, "audit", "ctpat", "C-TPAT", "Customs-Trade Partnership Against Terrorism",
-    "A supply-chain security audit that helps US importers qualify for faster customs processing.",
-    "Exporters shipping to the United States.")
-add(A, "audit", "higg-fem", "Higg FEM", "Higg Facility Environmental Module",
-    "A self-assessment and verification of environmental performance — energy, water, waste and chemicals.",
-    "Apparel and footwear facilities.")
-add(A, "audit", "fama-audit", "FAMA / Brand Audits", "Brand-specific ethical and quality audits",
-    "Preparation for retailer-specific audit programmes from leading entertainment, retail and grocery brands.",
-    "Suppliers onboarding with large global retailers.")
-add(A, "audit", "grs-ccs-audit", "Scope Certificates", "Textile Exchange RCS / CCS / OCS",
-    "Chain-of-custody audits for recycled and organic content claims in textiles.",
-    "Spinners, fabric mills and garment exporters.")
-
-# ---- Business process & training ------------------------------------------------
-T = "business-process-training"
-add(T, "training", "lead-auditor-training", "Lead Auditor Courses", "ISO 9001 / 14001 / 45001 / 27001 Lead Auditor",
-    "Five-day accredited-format courses that qualify participants to plan and lead third-party audits.",
-    "Quality professionals, consultants and aspiring auditors.", timeline="5 days")
-add(T, "training", "internal-auditor-training", "Internal Auditor Training", "ISO Internal Auditor",
-    "Practical two-day courses that teach employees to audit their own management system effectively.",
-    "Teams maintaining an ISO certified system.", timeline="2 days")
-add(T, "training", "six-sigma", "Lean Six Sigma", "Yellow, Green & Black Belt",
-    "Data-driven problem solving that reduces defects and variation, taught through real project work.",
-    "Engineers, operations managers and improvement teams.", timeline="2 – 10 days")
-add(T, "training", "5s-kaizen", "5S & Kaizen", "Workplace Organisation & Continuous Improvement",
-    "Simple, visual methods that make shop floors safer, cleaner and more productive within weeks.",
-    "Factories, warehouses and service centres.", timeline="1 – 3 days")
-add(T, "training", "documentation-support", "Process Documentation", "SOPs, manuals and process mapping",
-    "We document how your business really works — procedures, work instructions and flowcharts that people actually follow.",
-    "Growing companies formalising operations.")
-add(T, "training", "gap-assessment", "Gap Assessment", "Readiness and gap analysis",
-    "An independent check of where you stand against a standard or customer code, with a prioritised action plan.",
-    "Any organisation planning certification or a customer audit.")
-
-# ---- Accreditation ----------------------------------------------------------------
-AC = "accreditation"
-add(AC, "accreditation", "nabl-accreditation", "NABL", "ISO/IEC 17025 for Testing & Calibration Labs",
-    "Accreditation that proves your lab produces technically valid results, required for regulatory and many commercial tests.",
-    "Testing labs, calibration labs and in-house quality labs.", timeline="6 – 9 months")
-add(AC, "accreditation", "nabh-accreditation", "NABH", "Hospitals & Healthcare Providers",
-    "India's benchmark for patient safety and quality of care, increasingly linked to insurance empanelment.",
-    "Hospitals, clinics, diagnostic centres and AYUSH hospitals.", timeline="6 – 12 months")
-add(AC, "accreditation", "iso-15189", "ISO 15189", "Medical Laboratories",
-    "Quality and competence requirements for pathology and diagnostic labs.",
-    "Pathology labs, diagnostic chains and hospital labs.", timeline="6 – 9 months")
-add(AC, "accreditation", "iso-17020", "ISO/IEC 17020", "Inspection Bodies",
-    "Accreditation for organisations that perform inspection — of products, plants, installations or processes.",
-    "Third-party inspection agencies.", timeline="6 – 9 months")
-add(AC, "accreditation", "iso-17065", "ISO/IEC 17065", "Product Certification Bodies",
-    "Requirements for bodies that certify products, processes and services.",
-    "Organisations establishing a product certification body.", timeline="9 – 12 months")
-add(AC, "accreditation", "iso-17021", "ISO/IEC 17021-1", "Management System Certification Bodies",
-    "Requirements for bodies that audit and certify management systems.",
-    "Organisations establishing an ISO certification body.", timeline="9 – 15 months")
-
-# ---- Inspection ------------------------------------------------------------------
-IN = "inspection-services"
-add(IN, "inspection", "pre-shipment-inspection", "Pre-Shipment Inspection", "Final random inspection",
-    "A random sample check of finished, packed goods against your order before the balance payment is released.",
-    "Importers and buyers sourcing from Indian factories.")
-add(IN, "inspection", "during-production-inspection", "During Production Inspection", "In-line inspection",
-    "Catch defects early while production is still running, when correction is cheapest.",
-    "Buyers placing large or first-time orders.")
-add(IN, "inspection", "container-loading", "Container Loading Supervision", "Loading check",
-    "We verify quantity, packing and loading conditions, then witness the container being sealed.",
-    "Exporters and importers of high-value or fragile goods.")
-add(IN, "inspection", "factory-audit", "Factory Audit", "Supplier capability evaluation",
-    "An on-site check of a supplier's legal status, capacity, quality systems and working conditions before you sign.",
-    "Buyers onboarding new suppliers.")
-add(IN, "inspection", "third-party-inspection", "Third-Party Inspection", "Engineering & project inspection",
-    "Stage-wise inspection of equipment and materials — welding, NDT witness, dimensional and functional tests.",
-    "EPC contractors, project owners and equipment buyers.")
-add(IN, "inspection", "pre-export-verification", "Pre-Export Verification", "PVoC / CoC programmes",
-    "Conformity verification for shipments to countries that require a certificate before customs clearance.",
-    "Exporters to Kenya, Uganda, Tanzania, Iraq, Egypt and other PVoC markets.")
-
-# ---- Compliance & ESG reports ---------------------------------------------------
-R = "compliance-reports"
-add(R, "report", "brsr-reporting", "BRSR Reporting", "Business Responsibility & Sustainability Report",
-    "SEBI-mandated ESG disclosure for listed companies — and increasingly requested from their value chain.",
-    "Listed companies and their key suppliers.")
-add(R, "report", "carbon-footprint", "Carbon Footprint", "GHG Inventory — Scope 1, 2 & 3",
-    "A defensible calculation of your greenhouse gas emissions following the GHG Protocol or ISO 14064.",
-    "Exporters, manufacturers and companies with net-zero commitments.")
-add(R, "report", "cbam-reporting", "CBAM Reporting", "EU Carbon Border Adjustment Mechanism",
-    "Embedded-emissions data that EU importers need from suppliers of steel, aluminium, cement, fertilisers and more.",
-    "Indian exporters of CBAM-covered goods to Europe.")
-add(R, "report", "ecovadis", "EcoVadis Rating", "Sustainability rating support",
-    "We help you prepare evidence and policies to earn a stronger EcoVadis scorecard.",
-    "Suppliers asked by multinational customers to be rated.")
-add(R, "report", "lca-epd", "LCA & EPD", "Life Cycle Assessment & Environmental Product Declaration",
-    "Quantifies a product's environmental impact from raw material to disposal, published as a verified EPD.",
-    "Building product, packaging and industrial goods manufacturers.")
-add(R, "report", "esg-assessment", "ESG Assessment", "Readiness and materiality assessment",
-    "A practical review of your environmental, social and governance position, with a roadmap investors can follow.",
-    "Companies preparing for funding, IPO or customer due diligence.")
-
-# ---- Information security -------------------------------------------------------
-SEC = "information-security"
-add(SEC, "security", "security-certification", "Security Certification", "ISO 27001, ISO 27701 & PCI DSS",
-    "End-to-end support to certify your information security and privacy management, from scoping to audit.",
-    "SaaS providers, BPOs, payment companies and data processors.")
-add(SEC, "security", "soc-2", "SOC 2 Readiness", "AICPA SOC 2 Type I & Type II",
-    "Prepare controls and evidence for a SOC 2 attestation — the report US enterprise customers ask for.",
-    "SaaS and cloud companies selling to US customers.")
-add(SEC, "security", "vapt", "VAPT", "Vulnerability Assessment & Penetration Testing",
-    "Ethical hackers test your applications, networks and cloud for exploitable weaknesses before attackers do.",
-    "Any business with web apps, mobile apps or internet-facing systems.")
-add(SEC, "security", "privacy-assessment", "Privacy Assessment", "DPDP Act, GDPR & risk assessment",
-    "Map personal data, assess risk and close the gaps against India's DPDP Act, GDPR and contractual obligations.",
-    "Businesses processing customer or employee personal data.")
-add(SEC, "security", "compliance-automation", "Compliance Tooling", "GRC platform setup",
-    "Set up a governance, risk and compliance platform so evidence collection and monitoring run on autopilot.",
-    "Teams managing multiple frameworks or frequent audits.")
-add(SEC, "security", "dpo-as-a-service", "DPO as a Service", "Outsourced Data Protection Officer",
-    "A qualified, independent data protection officer on retainer — without the cost of a full-time hire.",
-    "SMEs and start-ups that need a DPO under GDPR or DPDP.")
+# ---- 05 Food & agri ----------------------------------------------------------
+F = "food-agri-inspection"
+add(F, "food-safety-inspection", "Food Safety Inspection", "Inspection and monitoring for food businesses",
+    "Regular, independent inspection of how food is received, stored, prepared and served — with sampling and laboratory testing — so problems are found by you, not by a regulator or a customer.",
+    "Manufacturers, caterers, restaurants, hotels, cloud kitchens, warehouses and retailers.",
+    "India", "Report in 48 h", ["Food"], "ind-food",
+    ["Hygiene, sanitation and pest-control checks",
+     "Storage temperatures and cold chain",
+     "Personal hygiene and food-handler practice",
+     "Labelling and traceability",
+     "Food and water sampling with laboratory analysis",
+     "Corrective-action report with photographs"])
+add(F, "fssai-third-party-audit", "FSSAI Third-Party Audit", "Food safety audit under FSSAI regulations",
+    "FSSAI requires certain food businesses — especially high-risk categories — to be audited by a recognised third-party auditing agency. A satisfactory audit can also reduce the frequency of official inspections.",
+    "Licensed food businesses in high-risk categories such as dairy, meat, fish, eggs, prepared and ready-to-eat foods and sweets.",
+    "India", "Annual audit", ["Food", "India"], "ind-food",
+    ["Compliance with the food-safety and hygiene schedule of the licence",
+     "Documentation, licences and records",
+     "Supplier control and raw-material checks",
+     "Process controls and critical limits",
+     "Audit report with conformity score"])
+add(F, "hygiene-rating-audit", "Hygiene Rating Audit", "FSSAI hygiene rating for food service outlets",
+    "The hygiene rating scheme gives restaurants, sweet shops, bakeries and meat shops a visible score customers can trust. We audit the outlet and help it reach — and keep — a good rating.",
+    "Hotels, restaurants, cafeterias, sweet shops, bakeries and meat retail outlets.",
+    "India", "1 – 2 days per outlet", ["Food", "India"], "ind-food",
+    ["Licence and basic compliance check",
+     "Premises, equipment and cleaning practices",
+     "Food handling, storage and temperature control",
+     "Trained food-safety supervisor on site",
+     "Sample testing where required",
+     "Rating recommendation with improvement points"])
+add(F, "eat-right-audit", "Eat Right Initiative Audit", "Audits for Eat Right campuses and places",
+    "FSSAI's Eat Right programme recognises places that serve safe and wholesome food. We audit campuses, stations, markets, street-food hubs and places of worship against the programme's criteria.",
+    "Offices, colleges, schools, hospitals, railway stations, food streets and places of worship.",
+    "India", "Scope-based", ["Food", "India"], "ind-food",
+    ["Food safety and hygiene at every outlet in scope",
+     "Healthy-diet and nutrition practices",
+     "Sustainability practices such as reduced plastic and food waste",
+     "Awareness activities and display requirements",
+     "Consolidated audit report for the certifying authority"])
+add(F, "second-party-audit", "Second-Party Supplier Audit", "Customised food audits for brands and buyers",
+    "Brands, retailers and aggregators need to know their suppliers and franchisees are safe. We audit them on your behalf, against your own checklist combined with the legal requirements.",
+    "Food brands, QSR chains, retailers, aggregators and institutional buyers.",
+    "India", "Programme-based", ["Food"], "ind-food",
+    ["Checklist designed around your standards",
+     "Statutory food-safety compliance",
+     "Unannounced or scheduled visits",
+     "Scored reports and supplier ranking",
+     "Follow-up audits to close actions"])
+add(F, "food-safety-training", "Food Safety Training", "FoSTaC, HACCP, GMP and hygiene courses",
+    "Most food-safety failures start with people. Our trainers run the courses food businesses need to have trained supervisors on site — and practical sessions that change daily habits.",
+    "Food business operators, supervisors and food handlers in manufacturing, catering, retail, storage and street food.",
+    "India", "1 – 2 days", ["Food", "Training"], "cat-training",
+    ["FoSTaC basic and advanced courses by sector",
+     "HACCP and GMP awareness",
+     "Personal hygiene and allergen management",
+     "In-house sessions at your premises",
+     "Certificates for successful participants"])
+add(F, "grain-feed-superintendence", "Grain & Feed Superintendence", "Quality, weight and sampling for grain and feed trade",
+    "In agricultural commodities, contracts are settled on the superintendent's findings. We supervise loading and discharge, check weight and condition, and draw contract samples for analysis.",
+    "Grain and feed traders, exporters, importers, shippers and warehouse operators.",
+    "India & ports", "Per shipment", ["Food", "Bulk", "Shipping"], "grain",
+    ["Hold and container cleanliness inspection",
+     "Supervision of loading and discharge",
+     "Weight determination and draft survey",
+     "Condition and quality observations",
+     "Contract sampling and sealed reference samples",
+     "Certificates of weight, quality and condition"])
 
 SERVICES = S
 
 # --------------------------------------------------------------------------
-# Country guides
+# Regulated programmes shown on the home page (label, service slug)
 # --------------------------------------------------------------------------
-COUNTRIES = [
-    ("europe", "Europe (EU)", "EU", "The single market applies one set of rules across 27 member states plus EEA countries. CE marking, RoHS and REACH form the backbone of product compliance.", ["ce-marking", "rohs", "reach", "ped", "atex", "e-mark", "vde"]),
-    ("usa", "United States", "US", "No single national mark — instead, federal agencies (FDA, FCC) and nationally recognised test labs (UL, ETL) govern different product groups.", ["ul-certification", "etl-certification", "fcc-certification", "fda-food-registration", "fda-device-registration", "fda-510k"]),
-    ("united-kingdom", "United Kingdom", "UK", "Great Britain uses UKCA marking alongside recognition of CE for many goods, plus respected voluntary marks like Kitemark and WRAS.", ["ukca-marking", "kitemark", "wras", "basec", "bre-global", "cares"]),
-    ("canada", "Canada", "CA", "Electrical products need a mark from an accredited body like CSA, and medical devices need a Health Canada licence.", ["csa-certification", "csa-w47-1", "canada-mdl", "ul-certification"]),
-    ("china", "China", "CN", "The CCC mark is compulsory for listed product categories, with factory inspections and annual follow-ups.", ["ccc-certification"]),
-    ("south-korea", "South Korea", "KR", "The KC mark consolidates safety and EMC requirements for electrical and electronic products.", ["kc-certification"]),
-    ("russia", "Russia & EAEU", "RU", "The EAC mark covers the Eurasian Economic Union with certificates or declarations under technical regulations.", ["eac-certification"]),
-    ("saudi-arabia", "Saudi Arabia", "SA", "All regulated imports pass through the SABER platform; food, drugs and devices are handled by the SFDA.", ["saso-saber", "sfda", "g-mark"]),
-    ("uae", "United Arab Emirates", "AE", "MoIAT runs the ECAS conformity scheme and the Emirates Quality Mark; GCC G-Mark applies to some electrical goods.", ["eqm", "g-mark"]),
-    ("kuwait", "Kuwait", "KW", "Imported regulated goods need conformity certificates under the KUCAS programme.", ["kucas", "g-mark"]),
-    ("mexico", "Mexico", "MX", "NOM standards are mandatory for electrical, electronic, textile and many consumer products.", ["nom-certification"]),
-    ("brazil", "Brazil", "BR", "INMETRO and ANATEL oversee product safety and telecom approvals; certification must be issued by a Brazilian-accredited body.", []),
-    ("nigeria", "Nigeria", "NG", "The SONCAP programme requires a product certificate and a per-shipment certificate for regulated goods.", ["soncap"]),
-    ("kenya", "Kenya", "KE", "KEBS runs a Pre-Export Verification of Conformity programme; shipments need a Certificate of Conformity.", ["pre-export-verification"]),
-    ("uganda", "Uganda", "UG", "UNBS requires a Certificate of Conformity for regulated imports under its PVoC programme.", ["pre-export-verification"]),
-    ("tanzania", "Tanzania", "TZ", "TBS operates a pre-shipment verification programme for regulated imports.", ["pre-export-verification"]),
-    ("egypt", "Egypt", "EG", "Exporters must register factories with GOEIC for many consumer products before shipping.", ["pre-export-verification"]),
-    ("algeria", "Algeria", "DZ", "Imported goods are subject to conformity checks; certificates of conformity are commonly requested at customs.", ["pre-export-verification"]),
-    ("morocco", "Morocco", "MA", "A Verification of Conformity programme applies to industrial products listed by the ministry.", ["pre-export-verification"]),
-    ("cameroon", "Cameroon", "CM", "ANOR operates a pre-shipment conformity assessment programme for imports.", ["pre-export-verification"]),
-    ("india", "India (for importers)", "IN", "Foreign brands selling in India need BIS, WPC, CDSCO or EPR approvals depending on the product — usually through an Indian authorised representative.", ["bis-certification", "bis-crs", "bis-fmcs", "wpc-eta", "cdsco-registration", "epr-registration"]),
+PROGRAMMES = [
+    ("India · Metal scrap PSI", "psi-india-metal-scrap"),
+    ("India · Used machinery", "chartered-engineer-certificate"),
+    ("Egypt · Certificate of Conformity", "egypt-coc"),
+    ("Malaysia · Scrap & paper", "malaysia-scrap-inspection"),
+    ("Saudi Arabia · SASO", "saso-gso-certification"),
+    ("European Union · CE", "ce-marking"),
+    ("India · FSSAI audits", "fssai-third-party-audit"),
+    ("Grain & feed contracts", "grain-feed-superintendence"),
 ]
 
 # --------------------------------------------------------------------------
-# Insights (news / blog)
+# Insights
 # --------------------------------------------------------------------------
 ARTICLES = [
     {
-        "slug": "bis-vs-isi-explained",
-        "title": "BIS, ISI and CRS: three names, one regulator",
-        "tag": "India", "date": "18 Nov 2026", "read": "5 min",
-        "excerpt": "Why some products need a factory audit and others only need a lab report — and how to tell which route applies to you.",
+        "slug": "what-a-psi-certificate-proves",
+        "title": "What a pre-shipment inspection certificate actually proves",
+        "tag": "Trade", "date": "18 Nov 2026", "read": "5 min", "img": "export-port",
+        "excerpt": "A PSI certificate is not a guarantee of quality forever. Here is what it does cover, and how to write an order that makes it useful.",
         "body": [
-            ("p", "If you have ever been told your product 'needs BIS', you probably had follow-up questions. Is that the same as the ISI mark? Does someone have to visit your factory? How long does it take? The confusion is understandable, because the Bureau of Indian Standards runs several different schemes under one name."),
-            ("h2", "BIS is the regulator, not the mark"),
-            ("p", "The Bureau of Indian Standards is India's national standards body. It writes Indian Standards (IS) and operates the conformity schemes that check products against them. When people say 'BIS certification', they usually mean one of the schemes below."),
-            ("h2", "Scheme-I: the ISI mark"),
-            ("p", "This is the classic route. BIS officers inspect the factory, draw samples, have them tested and — if everything conforms — grant a licence to apply the ISI mark. Products like cement, steel, helmets, packaged drinking water and many appliances follow this path. It takes longer, but the mark is widely recognised by consumers."),
-            ("h2", "CRS: register, don't inspect"),
-            ("p", "The Compulsory Registration Scheme covers electronics and IT goods. There is no factory visit. Instead, samples are tested at a BIS-recognised lab and the product is registered online. The 'Standard Mark' with a registration number then goes on the product. It is faster, but every model and every factory location needs its own registration."),
-            ("h2", "How to know which applies"),
-            ("p", "Start with the product's HS code and description, then check the relevant Quality Control Order. The order names the Indian Standard and the scheme. If you are unsure, send us the product details — we will confirm the route and the realistic timeline before you spend anything on testing."),
+            ("p", "Buyers often treat a pre-shipment inspection certificate as a seal of approval on the whole order. It is more precise than that: it records what an independent inspector found, on a sample, at a particular place and time. Understanding that scope is what makes the certificate valuable."),
+            ("h2", "It proves the facts on the day"),
+            ("p", "The inspector confirms identity, quantity, packing and visible quality against the contract, and records how the goods were loaded and sealed. If the container is opened later, the seal numbers and photographs show what left the factory."),
+            ("h2", "It depends on the specification you give"),
+            ("p", "An inspector can only check against what is written down. Vague orders produce vague findings. Attach drawings, tolerances, approved samples and packing instructions to the booking, and say which defects are critical."),
+            ("h2", "It is based on sampling"),
+            ("p", "For most goods, inspection follows a statistical sampling plan. The acceptance level you choose decides how many units are opened. Tighter levels mean more units and higher confidence."),
+            ("h2", "Use it to release payment"),
+            ("p", "The most practical use of a PSI certificate is as a condition in the payment terms: balance is released only against a clean report. That single clause changes how carefully a supplier prepares a shipment."),
         ],
     },
     {
-        "slug": "ce-marking-in-six-steps",
-        "title": "CE marking in six steps, without the jargon",
-        "tag": "Europe", "date": "04 Nov 2026", "read": "6 min",
-        "excerpt": "A plain-English walk-through for exporters who need to put a CE mark on a product for the first time.",
+        "slug": "importing-metal-scrap-into-india",
+        "title": "Importing metal scrap into India: a pre-shipment checklist",
+        "tag": "Scrap", "date": "04 Nov 2026", "read": "4 min", "img": "scrap-metal",
+        "excerpt": "Radiation, explosives and hidden waste are the three things that stop scrap at an Indian port. Here is how shippers avoid them.",
         "body": [
-            ("p", "CE marking can look intimidating from the outside. In practice, most exporters follow the same six steps. The work is in getting each one right."),
-            ("h2", "1. Identify the directives and regulations"),
-            ("p", "A single product can fall under several laws at once — a smart kettle may touch the Low Voltage Directive, EMC, Radio Equipment, RoHS and Ecodesign. Missing one is the most common mistake."),
-            ("h2", "2. Find the harmonised standards"),
-            ("p", "Harmonised standards give a 'presumption of conformity'. Testing to them is the most straightforward way to show compliance."),
-            ("h2", "3. Decide if a Notified Body is needed"),
-            ("p", "Many products can be self-declared. Higher-risk products — certain machinery, medical devices, pressure equipment, PPE — need an independent Notified Body."),
-            ("h2", "4. Test the product"),
-            ("p", "Testing should be done by a competent lab. Keep the full reports; you will need them."),
-            ("h2", "5. Build the technical file"),
-            ("p", "The technical file holds drawings, risk assessment, test reports, user manual and the bill of materials. Authorities can ask for it for ten years after the last unit is placed on the market."),
-            ("h2", "6. Sign the Declaration of Conformity and affix the mark"),
-            ("p", "The manufacturer signs the EU Declaration of Conformity, then applies the CE mark at the correct size and proportions. If you are outside the EU, you may also need an EU-based responsible person."),
+            ("p", "Metal scrap is one of India's largest imports by volume, and one of the most closely watched. Every consignment needs a pre-shipment inspection certificate before it is cleared. Most rejections trace back to a handful of avoidable problems."),
+            ("h2", "Radiation screening"),
+            ("p", "Every container is surveyed for radioactive contamination. Old industrial gauges and medical sources occasionally end up in scrap streams; a single reading above background stops the lot."),
+            ("h2", "Arms, shells and explosive items"),
+            ("p", "Shredded and heavy-melting scrap is checked for cylinders, shells and anything that could be live ordnance. Sealed containers and pressurised items must be cut open or removed."),
+            ("h2", "Hidden waste"),
+            ("p", "Municipal waste, medical waste, oil-soaked material and hazardous residues are not scrap and are not allowed. Inspectors look inside bales and under the top layer."),
+            ("h2", "Documents that match"),
+            ("p", "The grade, weight and description on the invoice, packing list and bill of lading must match what is physically loaded. Discrepancies cause more delays than contamination does."),
         ],
     },
     {
-        "slug": "preparing-for-iso-stage-2",
-        "title": "What auditors look for in an ISO stage 2 audit",
-        "tag": "ISO", "date": "21 Oct 2026", "read": "4 min",
-        "excerpt": "Stage 1 checks your paperwork. Stage 2 checks whether people actually follow it. Here is how to prepare.",
+        "slug": "used-machinery-chartered-engineer",
+        "title": "Used machinery into India: what the Chartered Engineer certificate covers",
+        "tag": "Machinery", "date": "21 Oct 2026", "read": "5 min", "img": "about-cnc",
+        "excerpt": "Age, residual life and value — the three numbers customs will look for, and how an engineer arrives at them.",
         "body": [
-            ("p", "Most organisations pass the stage 1 document review without trouble. Stage 2 is different: the auditor walks the floor, talks to staff and follows records from start to finish."),
-            ("h2", "Evidence over intent"),
-            ("p", "An auditor is not interested in what you plan to do. They want to see records showing what you have done — at least two to three months of them."),
-            ("h2", "People who know the policy"),
-            ("p", "Expect operators and clerks to be asked what the quality policy means for their job. They don't need to recite it; they need to explain it in their own words."),
-            ("h2", "A completed internal audit and management review"),
-            ("p", "These two activities are non-negotiable before certification. Make sure findings from the internal audit have been acted on and the review minutes show real decisions."),
-            ("h2", "Corrective actions that reach the root cause"),
-            ("p", "When something went wrong, show how you found the underlying reason and changed the system so it won't happen again. That is the heart of every ISO standard."),
+            ("p", "Second-hand capital goods can be a smart way to add capacity. When they are imported into India, customs relies on an independent Chartered Engineer certificate to decide whether the import is allowed and what duty applies."),
+            ("h2", "Age and identity"),
+            ("p", "The engineer confirms the make, model and serial number and establishes the year of manufacture from name plates, records and construction details."),
+            ("h2", "Condition and residual life"),
+            ("p", "The machine is inspected — ideally running — to judge wear, maintenance history and how many productive years remain. Policy thresholds are often expressed in terms of residual life."),
+            ("h2", "Value"),
+            ("p", "A fair market value is derived from replacement cost, depreciation and condition, cross-checked against market evidence. This figure is used to assess import duty."),
+            ("h2", "Inspect before you pay"),
+            ("p", "The best time to involve the engineer is before the purchase is final. An eligibility check and pre-purchase inspection cost little compared with a machine that cannot be cleared."),
         ],
     },
     {
-        "slug": "cbam-for-indian-exporters",
-        "title": "CBAM: what Indian steel and aluminium exporters need now",
-        "tag": "ESG", "date": "09 Oct 2026", "read": "5 min",
-        "excerpt": "Your European customers are asking for embedded-emissions data. Here is what to collect and how to calculate it.",
+        "slug": "fssai-third-party-audits-explained",
+        "title": "FSSAI third-party audits: who needs one and how often",
+        "tag": "Food", "date": "09 Oct 2026", "read": "4 min", "img": "ind-food",
+        "excerpt": "High-risk food categories now face regular independent audits. Here is how to prepare for a good score.",
         "body": [
-            ("p", "The EU's Carbon Border Adjustment Mechanism asks importers to report — and eventually pay for — the carbon embedded in certain goods. The data has to come from the producer, which means from you."),
-            ("h2", "Which goods are covered"),
-            ("p", "Iron and steel, aluminium, cement, fertilisers, hydrogen and electricity, along with some downstream products. Check your CN codes against the annex."),
-            ("h2", "What data you need"),
-            ("p", "Direct emissions from your installation, indirect emissions from electricity, and the emissions embedded in key precursors you buy in. All of it allocated to the specific goods you ship."),
-            ("h2", "Why accuracy matters"),
-            ("p", "Default values set by the EU are deliberately conservative. Actual, well-documented data almost always works out better for your customer — and makes you the easier supplier to buy from."),
+            ("p", "India's food regulator relies on recognised third-party auditors to check that food businesses follow the hygiene and safety conditions of their licence. For high-risk categories, these audits are a regular part of doing business."),
+            ("h2", "Who is covered"),
+            ("p", "Categories such as dairy, meat, fish, eggs, prepared and ready-to-eat foods and traditional sweets are treated as higher risk. Businesses in these categories should expect an annual audit."),
+            ("h2", "What auditors look at"),
+            ("p", "Premises and equipment, cleaning and pest control, temperature control, personal hygiene, supplier checks, records and the presence of a trained food-safety supervisor."),
+            ("h2", "How to prepare"),
+            ("p", "Walk your own premises with the audit checklist a month before. Fix the physical issues first, then make sure records for the last few months are complete and signed."),
         ],
     },
     {
-        "slug": "soc2-vs-iso27001",
-        "title": "SOC 2 or ISO 27001? Choosing for your SaaS company",
-        "tag": "Security", "date": "26 Sep 2026", "read": "4 min",
-        "excerpt": "Both prove security maturity. Which one you need first depends mostly on where your customers are.",
+        "slug": "coal-sampling-matters",
+        "title": "Coal quality disputes start at the sampling point",
+        "tag": "Bulk", "date": "26 Sep 2026", "read": "4 min", "img": "coal",
+        "excerpt": "The laboratory is rarely the problem. How and where the sample was drawn usually is.",
         "body": [
-            ("p", "Founders often ask which security certification to pursue first. The honest answer: the one your next big customer asks for."),
-            ("h2", "ISO 27001"),
-            ("p", "An international certificate with a public register. Preferred in Europe, India, the Middle East and Asia. It certifies a management system — how you identify and treat risk."),
-            ("h2", "SOC 2"),
-            ("p", "An attestation report issued by a licensed CPA firm. Standard in the US. A Type II report covers how controls operated over a period, usually six to twelve months."),
-            ("h2", "Do both, efficiently"),
-            ("p", "The control sets overlap heavily. Build once, map to both, and collect evidence in one place. Most of our clients achieve the second framework in a fraction of the time the first one took."),
+            ("p", "When buyer and seller disagree on the calorific value or ash content of a coal shipment, attention usually turns to the laboratory. In practice, most of the difference is introduced long before the sample reaches the lab."),
+            ("h2", "Coal is not uniform"),
+            ("p", "Particle size and quality vary through a rake, a stockpile or a ship's hold. A sample is only meaningful if increments are taken systematically across the whole lot."),
+            ("h2", "Preparation counts"),
+            ("p", "Crushing, dividing and drying must follow the method, or moisture and fines are lost. Sealed, labelled containers and a clear chain of custody prevent arguments later."),
+            ("h2", "Agree the method in the contract"),
+            ("p", "State the sampling standard, the sampling point and the referee procedure in the contract. When everyone knows the rules beforehand, the numbers are rarely disputed."),
         ],
     },
     {
-        "slug": "epr-plastic-packaging",
-        "title": "EPR for plastic packaging: a checklist for brand owners",
-        "tag": "India", "date": "12 Sep 2026", "read": "3 min",
-        "excerpt": "Registration is only the start. Here is what annual EPR compliance actually involves.",
+        "slug": "ndt-for-concrete-structures",
+        "title": "Non-destructive testing of concrete structures, explained",
+        "tag": "Engineering", "date": "12 Sep 2026", "read": "5 min", "img": "infra-site",
+        "excerpt": "How engineers judge the strength of a building without breaking it — and when a core is still needed.",
         "body": [
-            ("p", "Any producer, importer or brand owner introducing plastic packaging into India must register on the CPCB portal. But the real work is annual."),
-            ("h2", "Your annual checklist"),
-            ("p", "Report the quantity and category of plastic packaging you placed on the market. Buy and file EPR certificates from registered recyclers to meet your targets. Meet recycled-content obligations for rigid packaging. File the annual return on time."),
-            ("h2", "Common pitfalls"),
-            ("p", "Misclassifying packaging categories, underestimating imported packaging, and buying certificates from unverified sources. Each can lead to environmental compensation charges."),
+            ("p", "Owners and lenders often need to know whether an existing structure is sound: before a purchase, a change of use or after a fire. Non-destructive testing gives a picture of the concrete without damaging it."),
+            ("h2", "Rebound hammer"),
+            ("p", "A quick surface-hardness test that gives an indication of strength and highlights weak areas. Useful for mapping, but not enough on its own."),
+            ("h2", "Ultrasonic pulse velocity"),
+            ("p", "Measures how fast sound travels through the concrete. Low velocities point to cracks, voids or poor compaction inside the member."),
+            ("h2", "Cover and rebar scanning"),
+            ("p", "Locates reinforcement and measures the concrete cover over it, which governs durability and corrosion risk."),
+            ("h2", "When to take a core"),
+            ("p", "Non-destructive results are calibrated with a small number of cores tested in a laboratory. Together they give a reliable estimate of in-place strength."),
         ],
     },
 ]
 
 TEAM = [
-    ("Founder & Managing Director", "Leads strategy, key accounts and regulator relationships."),
-    ("Head of Product Certification", "Oversees BIS, CE, UL and international market access projects."),
-    ("Head of Management Systems", "Lead auditor across ISO quality, environment, safety and security standards."),
-    ("Head of ESG & Security", "Runs carbon, ESG reporting and information security engagements."),
+    ("Founder & Managing Director", "Leads strategy, key accounts and relationships with regulators and trade bodies."),
+    ("Head of Trade Inspection", "Runs pre-shipment, scrap, commodity and loading inspections across ports and factories."),
+    ("Head of Engineering & Valuation", "Chartered Engineer leading structural, plant and machinery assessments."),
+    ("Head of Food Safety", "Lead auditor for FSSAI, hygiene rating and supplier audit programmes."),
 ]
 
 FAQ_HOME = [
-    ("How do I know which certification my product needs?",
-     "Send us your product description, HS code if you have it, and the markets you want to sell in. Within one business day we'll tell you which approvals apply, which are mandatory, and a realistic timeline and budget."),
-    ("Do you issue certificates yourselves?",
-     "We are a consulting and facilitation partner. Certificates are issued by the relevant regulator or an accredited certification body. We prepare you, manage the process end to end and coordinate with the issuing body, so you deal with one team."),
-    ("How long does certification take?",
-     "It depends on the scheme. A US FDA facility registration can be done in days; an ISO 9001 certificate typically takes four to eight weeks; a BIS factory licence or CCC mark can take several months. Each service page shows a typical range."),
+    ("How quickly can you inspect?",
+     "With 48 hours' notice we can usually attend in India's main industrial and port clusters. Urgent requests are handled case by case — call us and we will tell you honestly what is possible."),
+    ("Who do you work for — the buyer or the seller?",
+     "Whoever appoints us. Our findings are independent of both parties: we report what we see, and our fee never depends on whether goods pass or fail."),
+    ("When will I receive the report?",
+     "Most inspection reports, with photographs, are sent within 24 to 48 hours. Laboratory results follow once testing is complete; each service page shows a typical timeline."),
+    ("Which standards do you inspect against?",
+     "Against your contract and specification first, and against the applicable national or international standard — for example IS, ASTM, ASME, IEC or ISO sampling plans — where the order refers to one."),
     ("Is your pricing fixed?",
-     "Yes. After scoping, you receive a written quote that separates our professional fee from government, lab and certification-body fees. No surprises halfway through."),
-    ("Do you work with overseas manufacturers?",
-     "Yes. We act as the Indian authorised representative for foreign manufacturers seeking BIS, WPC, CDSCO and EPR approvals, and we help Indian exporters reach markets worldwide."),
+     "Yes. You receive a written quote per inspection, per man-day or per programme before we start, with travel and laboratory costs shown separately."),
 ]
